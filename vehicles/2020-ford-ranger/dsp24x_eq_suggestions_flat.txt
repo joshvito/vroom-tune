@@ -1,0 +1,78 @@
+# PRV DSP 2.4X EQ suggestions — FLAT target (companion to Harman hybrid)
+# Derived from the same Aug 16 2026 no-EQ baseline as dsp24x_eq_suggestions.txt:
+# 4 speakers at driver position, power-sum total, anchored at 1 kHz.
+# Target here = 0 dB at all bands (truly flat), vs Harman +9 dB bass / -6 dB treble.
+# So: flat EQ = Harman EQ - Harman_target(b).
+
+## Hybrid-flat (recommended, mirrors option 2): graphic + 1 PEQ per output
+
+Per-output PEQ — KEEP EXACTLY AS NOW (speaker-specific, target-independent):
+  REAR outputs (RR/RL):  freq 160 Hz, gain -6 dB, Q 1.5   (rear 160 Hz hump)
+  FRONT outputs (FL/FR): freq 5600 Hz, gain -5 dB, Q 2.0  (front HF peak)
+
+Graphic EQ (input, both channels), flat target, anchored 1 kHz:
+  band (Hz)   EQ (dB)
+  --------    ------
+    25         -2.3     (was +6.7 Harman -> -9.0)
+    40         -2.9     (was +6.1 Harman -> -9.0)
+    63         -4.4     (was +4.2 Harman -> -8.6)
+   100         -1.4     (was +2.9 Harman -> -4.3)
+   160         -5.5     (unchanged, target 0 in both)
+   250         -4.0     (unchanged)
+   400         -3.0     (unchanged)
+   630         -2.0     (unchanged)
+  1000          0.0     anchor
+  1600         +2.0     (unchanged)
+  2500         +2.0     (unchanged)
+  4000         -1.1     (was -2.0 Harman -> +0.9, target was -0.9)
+  6300         -1.7     (was -4.0 Harman -> +2.3, target was -2.4)
+ 10000         -0.2     (was -4.0 Harman -> +3.8, target was -3.8)
+ 16000         +2.3     (was -3.0 Harman -> +5.3, target was -5.3)
+
+Range: -5.5..+2.3 dB — all inside +/-12, no clamping, no output-gain shift needed.
+Headroom is BETTER than Harman (max boost +2.3 vs +6.7).
+
+## Conversion from your CURRENT running settings (hybrid v4: 40 +3, 63 +1)
+If you are on iteration 4 (25 +6.7, 40 +3, 63 +1, 100 +2.9, rest as above):
+just apply these deltas, PEQs untouched:
+  25: +6.7 -> -2.3  (-9.0)
+  40: +3   -> -6.0  (-9.0)   NOTE: -6.0 carries over the v4 hot-bass trim.
+  63: +1   -> -7.6  (-8.6)   Recommendation below says start at -4.4 instead.
+  100: +2.9 -> -1.4 (-4.3)
+  4000: -2.0 -> -1.1 (+0.9)
+  6300: -4.0 -> -1.7 (+2.3)
+  10000: -4.0 -> -0.2 (+3.8)
+  16000: -3.0 -> +2.3 (+5.3)
+
+RECOMMENDATION: start from the theoretical table (-2.9 / -4.4 at 40/63),
+NOT the -6.0/-7.6 carried-over values. Reason: the +1/+3 trims were chasing
+a boosted cabin mode that moved ~1.7x the EQ change and was non-repeatable
+run-to-run (~10 dB swings, see MEMORY iterations 1-4). With flat you are
+CUTTING bass, not boosting into the resonance, so the linear prediction
+(-2.9/-4.4) should be closer. Re-measure ALL4 once; only trim 40/63 if the
+residual exceeds +/-5 dB on repeat captures.
+
+## Full-flat graphic (no PEQ, for reference — full correction to flat)
+  25 -2.3  40 -2.9  63 -4.4  100 -1.5  160 -11.6  250 -8.6  400 -5.7
+  630 -3.3  1000 0  1600 +2.8  2500 +2.9  4000 -3.9  6300 -6.5
+  10000 -5.0  16000 -0.6
+Use the hybrid-flat above instead — same reason as Harman: the 160 hump is
+rear-only and the HF peak is front-only; fixing them globally costs deep cuts.
+
+## Workflow
+1. Keep PEQs as-is. Enter the hybrid-flat graphic table.
+2. Remove any output-gain compensation you added for the Harman shelf (flat
+   needs none — overall level will drop ~5 dB in the bass, mids unchanged).
+3. Re-measure FR, FL, RR, RL + ALL4 at driver position (moving mic, engine/HVAC
+   off). Power-sum check: accept +/-3 dB mids/highs, +/-5 dB at 25-63 Hz
+   (that region bounced ~10 dB between sessions even with no EQ change).
+4. If bass still feels heavy/light, trim ONLY 25/40/63 by 1-2 dB — do not touch
+   160-16k, those converged and are target-independent.
+
+## Caveats
+- Flat in a car usually sounds thin on first listen after Harman — give it a
+  few days before judging. If you miss weight, a +3 dB bass shelf (25/40 at ~0 dB,
+  63 at ~-1.5) is the common middle ground.
+- Bass cuts also cut road/engine rumble gain — cabin will sound quieter at idle.
+- Variant: flat bass + Harman treble rolloff (keep -2.0/-4.0/-4.0/-3.0 up top)?
+  Say the word and this table is one subtraction away.
