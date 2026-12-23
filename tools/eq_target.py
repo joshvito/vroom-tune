@@ -1,8 +1,11 @@
 import pickle, math, bisect, sys
 
-if len(sys.argv) < 2:
-    sys.exit("usage: python eq_target.py <measurements.pkl>")
+if len(sys.argv) < 2 or len(sys.argv) > 3:
+    sys.exit("usage: python eq_target.py <measurements.pkl> [harman|flat|bw803d3]")
 ms = pickle.load(open(sys.argv[1], "rb"))
+target_name = sys.argv[2].lower() if len(sys.argv) == 3 else "harman"
+if target_name not in ("harman", "flat", "bw803d3"):
+    sys.exit("unknown target %r (choose harman, flat, or bw803d3)" % target_name)
 bands = [25, 40, 63, 100, 160, 250, 400, 630, 1000, 1600, 2500, 4000, 6300, 10000, 16000]
 names = ["baseline", "front left", "rear right", "rear left", "front right"]
 
@@ -23,6 +26,30 @@ def harman_target(f):
     x = (math.log(f) - math.log(3000)) / (math.log(20000) - math.log(3000))
     return -6.0 * x
 
+# Digitized Bowers & Wilkins 803 D3 Estimated In-Room Response (Spinorama vendor
+# measurement, normalized 0 dB @ 1 kHz; CC BY-NC-SA 4.0). Below the ~40.5 Hz
+# graph cutoff the lowest digitized value is held, so 25/40 Hz are approximate.
+BW803D3_TARGET = {
+    25: -0.556, 40: -0.556, 63: 2.104, 100: 3.113, 160: 2.907,
+    250: 2.185, 400: 0.625, 630: 0.859, 1000: 0.0, 1600: 1.312,
+    2500: -1.236, 4000: 0.167, 6300: 0.832, 10000: 2.118, 16000: -0.451,
+}
+
+def target_at(f):
+    if target_name == "harman":
+        return harman_target(f)
+    if target_name == "flat":
+        return 0.0
+    if f <= bands[0]:
+        return BW803D3_TARGET[bands[0]]
+    if f >= bands[-1]:
+        return BW803D3_TARGET[bands[-1]]
+    i = bisect.bisect_left(bands, f)
+    if bands[i] == f:
+        return BW803D3_TARGET[f]
+    x = (math.log(f) - math.log(bands[i - 1])) / (math.log(bands[i]) - math.log(bands[i - 1]))
+    return BW803D3_TARGET[bands[i - 1]] + (BW803D3_TARGET[bands[i]] - BW803D3_TARGET[bands[i - 1]]) * x
+
 # per-speaker SPL at bands
 speaker = [[interp_spl(m, b) for b in bands] for m in ms[1:5]]  # FL, RR, RL, FR
 
@@ -36,8 +63,10 @@ base = [interp_spl(ms[0], b) for b in bands]
 def eq_for(spl):
     i1k = bands.index(1000)
     off = spl[i1k]
-    return [round(harman_target(b) - v + off, 1) for b, v in zip(bands, spl)]
+    return [round(target_at(b) - v + off, 1) for b, v in zip(bands, spl)]
 
+if target_name != "harman":
+    print("target:", target_name)
 print("band     FL    RR    RL    FR  | power total  pwr EQ   | mean total  base(m0)")
 for i, b in enumerate(bands):
     pwr = total[i]

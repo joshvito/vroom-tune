@@ -136,14 +136,40 @@ Applied the (incorrect) round-3 trim: 40 Hz +1 -> +3. Source:
   measure the run-to-run bounce at 40 Hz; if it swings >~5 dB, treat as
   within tolerance and stop iterating.
 
+## B&W 803 D3 target companion (Dec 23 2026)
+Added a third target under the same hybrid treatment (same per-output PEQs:
+rear 160 Hz -6 dB Q1.5; front 5600 Hz -5 dB Q2.0), anchored at 1 kHz.
+- Source: Bowers & Wilkins 803 D3 Estimated In-Room Response from the
+  Spinorama vendor measurement set (origin Vendors-Bowers & Wilkins, format
+  webplotdigitizer), normalized to 0 dB @ 1 kHz. Data/service: Spinorama /
+  Pierre Aubert; CC BY-NC-SA 4.0 (attribution required, non-commercial).
+  Measurement-derived approximation, not an official B&W target.
+- Digitized band values (dB rel. 1 kHz): 25 -0.6, 40 -0.6 (both held from
+  the ~40.5 Hz graph edge), 63 +2.1, 100 +3.1, 160 +2.9, 250 +2.2,
+  400 +0.6, 630 +0.9, 1000 0, 1600 +1.3, 2500 -1.2, 4000 +0.2,
+  6300 +0.8, 10000 +2.1, 16000 -0.5.
+- Hybrid graphic (dB): 25 -2.9, 40 -3.5, 63 -2.3, 100 +1.7, 160 -2.6,
+  250 -1.8, 400 -2.4, 630 -1.1, 1000 0, 1600 +3.3, 2500 +0.8, 4000 -0.9,
+  6300 -0.9, 10000 +1.9, 16000 +1.8. Range -3.5..+3.3 dB, no clamping.
+- Derivation mirrors flat: B&W hybrid = Harman hybrid - Harman target + B&W
+  target. See `dsp24x_eq_suggestions_bw803d3.txt` and dense curve file
+  `data/REW-data/BowersWilkins_803D3_REW.txt`.
+- 25/40 Hz target bands are approximate (below graph edge); 25-63 Hz remains
+  +/-5 dB tolerance due to cabin variance.
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl
-- `../../tools/eq_target.py` - target/EQ math (power sum, Harman target)
+- `../../tools/eq_target.py` - target/EQ math (power sum; harman, flat, bw803d3 targets)
 - `../../tools/export_csv.py`, `../../tools/make_plot.py` - deliverables
 - `data/REW-data/` - raw .mdat captures + REW EQ exports
+  - `Harman_0db_REW.txt` - existing Harman target curve
+  - `BowersWilkins_803D3_REW.txt` - B&W 803 D3 Estimated In-Room Response,
+    normalized 0 dB @ 1 kHz (digitized from Spinorama, CC BY-NC-SA 4.0)
 - `analysis/` - measurements.pkl, per-measurement CSV/JSON, octave bands, plot.svg (gitignored)
 - `dsp24x_eq_suggestions.txt` - FINAL DELIVERABLE (all 4 options + per-speaker PEQ)
+- `dsp24x_eq_suggestions_flat.txt` - flat-target hybrid companion
+- `dsp24x_eq_suggestions_bw803d3.txt` - B&W 803 D3-target hybrid companion
 - `../../docs/DSP2.4X-Manual-2021.pdf` / `../../docs/dsp24x.txt` - PRV 2.4X manual (EQ capabilities)
 - `../../tools/reference/measdata_fields.txt` - MeasData 128-field table
 - `../../tools/reference/ois.java`, `oos.java`, `osc.java`, `../../tools/peek_mdat.py`,

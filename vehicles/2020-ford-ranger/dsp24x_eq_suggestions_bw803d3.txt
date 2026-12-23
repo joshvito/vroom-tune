@@ -1,0 +1,131 @@
+# PRV DSP 2.4X EQ suggestions — Bowers & Wilkins 803 D3 target
+# Companion to the Harman hybrid (dsp24x_eq_suggestions.txt) and flat hybrid
+# (dsp24x_eq_suggestions_flat.txt), using the same Aug 16 2026 no-EQ baseline:
+# 4 speakers at driver position, power-sum total, anchored at 1 kHz.
+#
+# Target source: Bowers & Wilkins 803 D3 "Estimated In-Room Response" from the
+# Spinorama vendor measurement set (origin Vendors-Bowers & Wilkins, format
+# webplotdigitizer):
+#   https://measurements.spinorama.org/speakers/Bowers%20%26%20Wilkins%20803%20D3/Bowers%20%26%20Wilkins/vendor/Estimated%20In-Room%20Response.html
+# Data/service: Spinorama / Pierre Aubert. License CC BY-NC-SA 4.0 (attribution
+# required, non-commercial use). Derived by digitizing the published graph and
+# normalizing to 0 dB at 1 kHz. This is a measurement-derived approximation,
+# NOT an official Bowers & Wilkins target curve.
+# Curve file: data/REW-data/BowersWilkins_803D3_REW.txt
+# Graph coverage starts at ~40.5 Hz; the lowest digitized value is held for
+# 25/40 Hz, so those two DSP bands are approximate.
+
+## Hybrid B&W (recommended, mirrors Harman/flat option 2): graphic + 1 PEQ per output
+
+Per-output PEQ — KEEP EXACTLY AS NOW (speaker-specific, target-independent):
+  REAR outputs (RR/RL):  freq 160 Hz, gain -6 dB, Q 1.5   (rear 160 Hz hump)
+  FRONT outputs (FL/FR): freq 5600 Hz, gain -5 dB, Q 2.0  (front HF peak)
+
+Graphic EQ (input, both channels), B&W 803 D3 target, anchored 1 kHz:
+  B&W target table (relative to 1 kHz, digitized):
+  band (Hz)   target (dB)
+  --------    -----------
+    25         -0.6   ^ held from 40.5 Hz edge (approximate)
+    40         -0.6   ^ held from 40.5 Hz edge (approximate)
+    63         +2.1
+   100         +3.1
+   160         +2.9
+   250         +2.2
+   400         +0.6
+   630         +0.9
+  1000          0.0   anchor
+  1600         +1.3
+  2500         -1.2
+  4000         +0.2
+  6300         +0.8
+ 10000         +2.1
+ 16000         -0.5
+
+  Hybrid graphic EQ derivation: same as the flat companion,
+  B&W hybrid = Harman hybrid - Harman target + B&W target.
+  band (Hz)   EQ (dB)   note
+  --------    -------   -----------------------------------------------
+    25         -2.9     was +6.7 Harman
+    40         -3.5     was +6.1 Harman (current v4 has +3 trim)
+    63         -2.3     was +4.2 Harman (current v4 has +1 trim)
+   100         +1.7     was +2.9 Harman
+   160         -2.6     was -5.5 Harman (PEQ handles rear hump)
+   250         -1.8     was -4.0 Harman
+   400         -2.4     was -3.0 Harman
+   630         -1.1     was -2.0 Harman
+  1000          0.0     anchor
+  1600         +3.3     was +2.0 Harman
+  2500         +0.8     was +2.0 Harman
+  4000         -0.9     was -2.0 Harman
+  6300         -0.9     was -4.0 Harman
+ 10000         +1.9     was -4.0 Harman (B&W presence lift)
+ 16000         +1.8     was -3.0 Harman
+
+Range: -3.5..+3.3 dB — all inside +/-12, no clamping, no output-gain shift
+needed. Headroom is BETTER than Harman (max boost +3.3 vs +6.7).
+
+## Conversion from your CURRENT running settings (hybrid v4: 40 +3, 63 +1)
+If you are on iteration 4 (25 +6.7, 40 +3, 63 +1, 100 +2.9, rest as Harman
+hybrid above), just apply these deltas, PEQs untouched:
+   25: +6.7 -> -2.9  (-9.6)
+   40: +3.0 -> -3.5  (-6.5)   delta from Harman hybrid table: -9.6
+   63: +1.0 -> -2.3  (-3.3)   delta from Harman hybrid table: -6.5
+  100: +2.9 -> +1.7  (-1.2)
+  160: -5.5 -> -2.6  (+2.9)
+  250: -4.0 -> -1.8  (+2.2)
+  400: -3.0 -> -2.4  (+0.6)
+  630: -2.0 -> -1.1  (+0.9)
+ 1600: +2.0 -> +3.3  (+1.3)
+ 2500: +2.0 -> +0.8  (-1.2)
+ 4000: -2.0 -> -0.9  (+1.1)
+ 6300: -4.0 -> -0.9  (+3.1)
+10000: -4.0 -> +1.9  (+5.9)
+16000: -3.0 -> +1.8  (+4.8)
+
+RECOMMENDATION: start from the theoretical table (-3.5 / -2.3 at 40/63),
+NOT the carried-over v4 trims. Reason: the +1/+3 trims were chasing a boosted
+cabin mode that moved ~1.7x the EQ change and was non-repeatable run-to-run
+(~10 dB swings, see MEMORY iterations 1-4). The B&W curve is milder than
+Harman in the bass (about +2 to +3 dB relative to 1 kHz, not a +9 dB shelf),
+so this is still cutting the measured bass peak rather than boosting into the
+resonance. Re-measure ALL4 once; only trim 25-63 Hz if the residual exceeds
++/-5 dB on repeat captures.
+
+## Full B&W graphic (no PEQ, for reference — full correction to B&W target)
+  25 -2.9  40 -3.5  63 -2.3  100 +1.7  160 -8.7  250 -6.4  400 -5.1
+  630 -2.4  1000 0  1600 +4.1  2500 +1.7  4000 -3.7  6300 -5.7
+  10000 -2.9  16000 -1.1
+Use the hybrid B&W above instead — same reason as Harman/flat: the 160 Hz
+hump is rear-only and the HF peak is front-only; fixing them globally costs
+deep cuts.
+
+## What the B&W target changes vs Harman / flat
+- Vs Harman: much less bass shelf (~6-10 dB lower at 25-63 Hz), mid-bass
+  100-160 Hz kept slightly above 1 kHz, more presence at 1.6 kHz and 10 kHz.
+- Vs flat: +2-3 dB warmth at 63-160 Hz, slight 2.5 kHz dip, +2.1 dB at 10 kHz.
+- Still anchored at 1 kHz; per-output PEQs remain target-independent.
+
+## Workflow
+1. Keep the per-output PEQs as-is. Enter the hybrid B&W graphic table.
+2. Remove any output-gain compensation you added for the Harman bass shelf
+   (B&W needs none — overall level only shifts a few dB in the bass).
+3. Re-measure FR, FL, RR, RL + ALL4 at driver position (moving mic, engine/HVAC
+   off). Power-sum check: accept +/-3 dB mids/highs, +/-5 dB at 25-63 Hz
+   (that region bounced ~10 dB between sessions even with no EQ change).
+4. If bass still feels heavy/light, trim ONLY 25/40/63 by 1-2 dB — do not touch
+   160-16k, those converged and are target-independent. Because 25/40 are
+   extrapolated below the Spinorama graph edge, don't over-trim them.
+
+## Caveats
+- B&W 803 D3 target is an approximate, measurement-derived target from
+  Spinorama vendor data (Estimated In-Room Response), not an official B&W
+  curve and not measured in this vehicle. Spinorama data/digitization is
+  CC BY-NC-SA 4.0: attribute and do not use commercially.
+- The target curve is digitized from a graph and the 25/40 Hz bands are held
+  from the ~40.5 Hz edge; treat those two bands as rough guidance only.
+- Bass cuts also cut road/engine rumble gain — cabin will sound quieter at idle.
+- RTA is magnitude-only: use power sum, not complex sum, for the total.
+- Moving-mic measurements are spatial averages; the 1.6 kHz dip and rears'
+  160 Hz hump are real system behavior, so the hybrid cuts are safe.
+- Re-verify after applying EQ: RTA with engine/HVAC off, same moving-mic
+  sweep, mic at ear height.
