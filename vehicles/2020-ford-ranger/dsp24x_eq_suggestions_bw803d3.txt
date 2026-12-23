@@ -163,10 +163,37 @@ Findings:
 - Expected theoretical B&W hybrid residual from the Aug 16 baseline is roughly
   within +/-4.5 dB; observed swings reach +/-8 dB. This is not normal bass
   variance and not explained by the target change.
-- ACTION: HOLD this EQ iteration. Verify the new memory slot copied the full
-  config: per-output PEQs (rear 160 Hz -6 dB Q1.5; front 5600 Hz -5 dB Q2.0),
-  delays/alignment, crossovers, phase, routing, channel gains, and all four
-  outputs active. Confirm measurement is still the moving-mic spatial average
-  at ear height with engine/HVAC off (a stationary-point RTA shows combing).
-  Re-capture after checking; do NOT apply a correction based on these deep
-  notches until the setup/method mismatch is resolved.
+- ACTION (updated): user verified the new memory slot kept the per-output
+  PEQs (rear 160 Hz -6 dB Q1.5; front 5600 Hz -5 dB Q2.0), delays,
+  crossovers, phase, routing, etc. Treat the residuals as real, assuming the
+  captures used the same moving-mic spatial-average method; if they were
+  single-point stationary-mic captures, re-capture instead of correcting.
+
+## Iteration 2 candidate (from Dec 23 2026 residuals)
+Adjust only bands outside the +/-3 dB mids/highs tolerance. Leave 25-63 Hz
+unchanged (within bass tolerance and 25/40 targets approximate), and leave
+400/630/1600/2500/16000 unchanged (within +/-3 dB):
+  band   current  residual  -> new
+   25     -2.9     -1.9     ->  -2.9  (leave, bass)
+   40     -3.5     -2.8     ->  -3.5  (leave, bass)
+   63     -2.3     -1.9     ->  -2.3  (leave, bass)
+  100     +1.7     -6.0     ->  -4.3
+  160     -2.6     +6.8     ->  +4.2
+  250     -1.8     -6.0     ->  -7.8
+  400     -2.4     -2.3     ->  -2.4  (leave)
+  630     -1.1     -1.1     ->  -1.1  (leave)
+ 1000      0.0      0.0     ->   0.0  anchor
+ 1600     +3.3     +0.9     ->  +3.3  (leave)
+ 2500     +0.8     -0.1     ->  +0.8  (leave)
+ 4000     -0.9     -4.4     ->  -5.3
+ 6300     -0.9     +8.0     ->  +7.1
+10000     +1.9     +5.3     ->  +7.2
+16000     +1.8     +2.5     ->  +1.8  (leave)
+
+New graphic table (same per-output PEQs, anchored 1 kHz):
+  25 -2.9  40 -3.5  63 -2.3  100 -4.3  160 +4.2  250 -7.8  400 -2.4
+  630 -1.1  1000 0  1600 +3.3  2500 +0.8  4000 -5.3  6300 +7.1
+  10000 +7.2  16000 +1.8
+Range -7.8..+7.2 dB — inside +/-12, no clamping. The boosts at 160 Hz and
+6.3/10 kHz are large (+4.2/+7.1/+7.2), so watch headroom/limiter and re-measure
+2-3 ALL4 moving-mic captures before further changes.

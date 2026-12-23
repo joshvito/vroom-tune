@@ -172,15 +172,22 @@ differences mostly <0.5 dB, max 1.6 dB @630 Hz).
   with comb-like 1/6-octave peaks/notches (e.g. ~88 Hz +10 dB, ~177 Hz -6 dB).
   Theoretical B&W hybrid from the Aug 16 baseline should stay within ~+/-4.5 dB,
   so +/-8 dB swings are not explained by the target change or bass variance.
-- ACTION: HOLD the iteration. Verify the new memory slot has the full working
-  config: per-output PEQs (rear 160 -6 Q1.5; front 5600 -5 Q2.0), delays,
-  crossovers, phase, routing, gains, all four outputs active; confirm same
-  moving-mic spatial-average method. Only re-evaluate EQ after setup check.
-- Provisional linear update from these captures (`current + residual`):
-  25 -4.7, 40 -6.3, 63 -4.2, 100 -4.3, 160 +4.2, 250 -7.8, 400 -4.7,
-  630 -2.2, 1k 0, 1.6k +4.2, 2.5k +0.7, 4k -5.3, 6.3k +7.1, 10k +7.2,
-  16k +4.3. NOT recommended until the setup/method mismatch is resolved
-  (large boosts into apparent notches).
+- ACTION (updated after user verification): user confirmed the new memory slot
+  kept the per-output PEQs (rear 160 -6 Q1.5; front 5600 -5 Q2.0), delays,
+  phase, routing, etc. Treat residuals as real (assuming the captures used
+  the same moving-mic spatial-average method; if they were single-point
+  stationary-mic captures, re-capture instead).
+- NEXT ITERATION candidate: adjust only bands outside +/-3 dB mids/highs
+  tolerance; leave 25-63 Hz unchanged (bass tolerance/approx targets) and
+  leave 400/630/1600/2500/16000 unchanged (within +/-3 dB).
+  Current + residual at the six out-of-tolerance bands:
+  100 +1.7 -> -4.3, 160 -2.6 -> +4.2, 250 -1.8 -> -7.8,
+  4000 -0.9 -> -5.3, 6300 -0.9 -> +7.1, 10000 +1.9 -> +7.2.
+  New graphic: 25 -2.9, 40 -3.5, 63 -2.3, 100 -4.3, 160 +4.2, 250 -7.8,
+  400 -2.4, 630 -1.1, 1k 0, 1.6k +3.3, 2.5k +0.8, 4k -5.3, 6.3k +7.1,
+  10k +7.2, 16k +1.8. Range -7.8..+7.2 dB (fits +/-12); boosts at
+  160/6.3k/10k are large — watch headroom/limiter and re-measure 2-3 ALL4
+  moving-mic captures before further changes.
 
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
