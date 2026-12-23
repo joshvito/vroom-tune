@@ -188,6 +188,28 @@ differences mostly <0.5 dB, max 1.6 dB @630 Hz).
   160/6.3k/10k are large — watch headroom/limiter and re-measure 2-3 ALL4
   moving-mic captures before further changes.
 
+## B&W hybrid V2 verification (Dec 23 2026)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-bw_hybrid-v2.mdat`
+(3 captures: #0 = V1 recheck at 4:11:47 PM; #1/#2 = V2 set at 4:19:01/4:19:36
+PM, moving-mic full-system at listening position). V1 recheck agrees with
+earlier V1 residuals within ~1 dB mostly (max 2.2 dB @630 Hz). V2 repeats agree
+within <=0.9 dB (max @4 kHz).
+- V2 mean residual vs B&W target (anchored 1 kHz; negative = measured hot):
+  25 -0.1, 40 -1.0, 63 +1.8, 100 -1.7, 160 +9.1, 250 -1.5, 400 +1.0,
+  630 +1.5, 1000 0, 1600 +0.3, 2500 +0.2, 4000 -4.7, 6300 +1.4,
+  10000 -1.7, 16000 +1.4.
+- 13/15 bands now within +/-3 dB; V2 fixed 100/250/6.3k/10k. Remaining:
+  160 Hz still low (+9.1), 4 kHz still hot (-4.7). Graphic 160 boost in V2
+  was canceled by adjacent 100/250 cuts; 6.3k boost spilled into 4k.
+- NEXT (V3 candidate): keep V2 graphic except 4000 -5.3 -> -10.0 and
+  6300 +7.1 -> +8.5. Add unused input PEQ at 160 Hz +9 dB Q3.0 (expects to
+  fill 140-198 Hz dip with ~1 dB spill at 100/250; they stay within +/-3).
+  New graphic: 25 -2.9, 40 -3.5, 63 -2.3, 100 -4.3, 160 +4.2, 250 -7.8,
+  400 -2.4, 630 -1.1, 1k 0, 1.6k +3.3, 2.5k +0.8, 4k -10.0, 6.3k +8.5,
+  10k +7.2, 16k +1.8. Output PEQs unchanged (rear 160 -6 Q1.5; front 5600
+  -5 Q2.0). Graphic range -10.0..+8.5; input PEQ +9 within limits. Watch
+  input clipping/limiter; re-measure 2-3 moving-mic ALL4 captures.
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl
