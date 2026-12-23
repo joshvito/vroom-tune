@@ -174,9 +174,8 @@ differences mostly <0.5 dB, max 1.6 dB @630 Hz).
   so +/-8 dB swings are not explained by the target change or bass variance.
 - ACTION (updated after user verification): user confirmed the new memory slot
   kept the per-output PEQs (rear 160 -6 Q1.5; front 5600 -5 Q2.0), delays,
-  phase, routing, etc. Treat residuals as real (assuming the captures used
-  the same moving-mic spatial-average method; if they were single-point
-  stationary-mic captures, re-capture instead).
+  phase, routing, etc. User also confirmed both captures used the moving-mic
+  method. Treat residuals as real.
 - NEXT ITERATION candidate: adjust only bands outside +/-3 dB mids/highs
   tolerance; leave 25-63 Hz unchanged (bass tolerance/approx targets) and
   leave 400/630/1600/2500/16000 unchanged (within +/-3 dB).

@@ -165,9 +165,8 @@ Findings:
   variance and not explained by the target change.
 - ACTION (updated): user verified the new memory slot kept the per-output
   PEQs (rear 160 Hz -6 dB Q1.5; front 5600 Hz -5 dB Q2.0), delays,
-  crossovers, phase, routing, etc. Treat the residuals as real, assuming the
-  captures used the same moving-mic spatial-average method; if they were
-  single-point stationary-mic captures, re-capture instead of correcting.
+  crossovers, phase, routing, etc. User also confirmed both captures used
+  the moving-mic method. Treat the residuals as real.
 
 ## Iteration 2 candidate (from Dec 23 2026 residuals)
 Adjust only bands outside the +/-3 dB mids/highs tolerance. Leave 25-63 Hz
