@@ -157,6 +157,31 @@ rear 160 Hz -6 dB Q1.5; front 5600 Hz -5 dB Q2.0), anchored at 1 kHz.
 - 25/40 Hz target bands are approximate (below graph edge); 25-63 Hz remains
   +/-5 dB tolerance due to cabin variance.
 
+## B&W hybrid initial verification (Dec 23 2026)
+Non-trimmed B&W hybrid graphic EQ loaded in a new DSP memory slot; 2 full-system
+RTA captures at listening position in
+`data/REW-data/2020-ford-ranger-rta-measurements-bw_hybrid-nov 4trims.mdat`
+(1:59:15 PM / 2:00:10 PM, 55 s apart). Captures are highly repeatable (band
+differences mostly <0.5 dB, max 1.6 dB @630 Hz).
+- Mean residual vs B&W target (anchored 1 kHz; negative = measured hot):
+  25 -1.9, 40 -2.8, 63 -1.9, 100 -6.0, 160 +6.8, 250 -6.0, 400 -2.3,
+  630 -1.1, 1000 0, 1600 +0.9, 2500 -0.1, 4000 -4.4, 6300 +8.0,
+  10000 +5.3, 16000 +2.5.
+- Bass 25-63 Hz is close (within ~+/-3 dB; 25/40 targets approximate).
+- Mids/highs are not: peaks around 100/250/4k, deep dips at 160/6.3k/10k,
+  with comb-like 1/6-octave peaks/notches (e.g. ~88 Hz +10 dB, ~177 Hz -6 dB).
+  Theoretical B&W hybrid from the Aug 16 baseline should stay within ~+/-4.5 dB,
+  so +/-8 dB swings are not explained by the target change or bass variance.
+- ACTION: HOLD the iteration. Verify the new memory slot has the full working
+  config: per-output PEQs (rear 160 -6 Q1.5; front 5600 -5 Q2.0), delays,
+  crossovers, phase, routing, gains, all four outputs active; confirm same
+  moving-mic spatial-average method. Only re-evaluate EQ after setup check.
+- Provisional linear update from these captures (`current + residual`):
+  25 -4.7, 40 -6.3, 63 -4.2, 100 -4.3, 160 +4.2, 250 -7.8, 400 -4.7,
+  630 -2.2, 1k 0, 1.6k +4.2, 2.5k +0.7, 4k -5.3, 6.3k +7.1, 10k +7.2,
+  16k +4.3. NOT recommended until the setup/method mismatch is resolved
+  (large boosts into apparent notches).
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl

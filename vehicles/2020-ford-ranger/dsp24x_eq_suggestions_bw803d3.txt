@@ -129,3 +129,44 @@ deep cuts.
   160 Hz hump are real system behavior, so the hybrid cuts are safe.
 - Re-verify after applying EQ: RTA with engine/HVAC off, same moving-mic
   sweep, mic at ear height.
+
+## Verification: non-trimmed B&W hybrid applied (Dec 23 2026)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-bw_hybrid-nov 4trims.mdat`
+— 2 full-system RTA captures at listening position, 55 s apart (1:59:15 PM,
+2:00:10 PM), same setup, theoretical non-trimmed B&W hybrid graphic EQ loaded
+in a new DSP memory slot.
+
+Repeatability: captures agree closely — band differences mostly <0.5 dB,
+max 1.6 dB at 630 Hz (1.2 dB at 2.5 kHz, 0.8 dB at 160/400 Hz). Measurement
+setup is stable run-to-run.
+
+Residual EQ vs B&W target (anchored 1 kHz, mean of both captures;
+negative = measured ABOVE target / needs cut, positive = needs boost):
+  band   residual   |  band   residual
+   25     -1.9      |  1600    +0.9
+   40     -2.8      |  2500    -0.1
+   63     -1.9      |  4000    -4.4
+  100     -6.0      |  6300    +8.0
+  160     +6.8      | 10000    +5.3
+  250     -6.0      | 16000    +2.5
+  400     -2.3      |
+  630     -1.1      |
+ 1000      0.0      |
+
+Findings:
+- 25-63 Hz is close (within ~+/-3 dB; 25/40 target themselves approximate).
+- Mids/highs are NOT close and show a strong alternating peak/notch pattern:
+  +6 dB too hot around 100/250 Hz and 4 kHz; deep dips at 160 Hz (-6.8 dB),
+  6.3 kHz (-8.0 dB), 10 kHz (-5.3 dB). At 1/6-octave resolution there are
+  peaks near 88/250/4000 Hz and notches near 177/5657/6350 Hz, more comb-like
+  than the Aug 16 baseline.
+- Expected theoretical B&W hybrid residual from the Aug 16 baseline is roughly
+  within +/-4.5 dB; observed swings reach +/-8 dB. This is not normal bass
+  variance and not explained by the target change.
+- ACTION: HOLD this EQ iteration. Verify the new memory slot copied the full
+  config: per-output PEQs (rear 160 Hz -6 dB Q1.5; front 5600 Hz -5 dB Q2.0),
+  delays/alignment, crossovers, phase, routing, channel gains, and all four
+  outputs active. Confirm measurement is still the moving-mic spatial average
+  at ear height with engine/HVAC off (a stationary-point RTA shows combing).
+  Re-capture after checking; do NOT apply a correction based on these deep
+  notches until the setup/method mismatch is resolved.
