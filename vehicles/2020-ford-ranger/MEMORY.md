@@ -226,6 +226,17 @@ Harman curve tune eliminates it. User confirmed the loaded B&W slot is V3
   source/master 6-8 dB to test headroom. Do not keep running +7/+8.5 dB treble
   boosts — tweeter/amp damage possible. A safer B&W variant may need Harman
   treble rolloff or much smaller presence boosts with 6+ dB headroom.
+- CONFIRMED noise floor (Dec 24 2026): DSP output gains were used for test 3.
+  Harman-slot baseline gains are +0 dB front / -2 dB rear (rear amps also set
+  lower; rears used for reflection with delay). Setting B&W v3 treble to
+  Harman levels (6300 -4, 10000 -4, 16000 -3) made noise all but gone, on par
+  with Harman. Test conditions: source paused, engine off, blower off. Noise
+  heard in all speakers, less in front woofers (tweeters/full-range reproduce
+  HF). Amp gain ~50% front, ~33% rear. Front speaker output 11 V AC at volume
+  17 (normal listening 10-12). Conclusion: fixed electronic noise floor
+  (source/DSP/amp) amplified ~12 dB more by B&W HF boosts than Harman HF cuts.
+  Need signal chain to optimize gain staging/noise; cap B&W HF boosts and
+  accept some 6.3-10 kHz target residual or reduce upstream noise first.
 - TEST RESULTS (Dec 24 2026): noise does NOT change with the volume dial.
   Test 1 (input PEQ 160 Hz +9 off): no change. Test 2 (6300 +2.0, 10000 +2.0,
   16000 0): lower noise floor, not gone. Test 3 (front/rear lowered to -9/-11

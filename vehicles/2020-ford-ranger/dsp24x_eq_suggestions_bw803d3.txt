@@ -282,6 +282,25 @@ damage is possible. Resume only after verifying limiter/clip indicators and
 leaving 6+ dB headroom (or accept Harman treble rolloff / reduced presence
 boost as a safer B&W variant).
 
+### Noise-floor confirmed (Dec 24 2026)
+- Test 3 lowering was done on DSP output gains. Harman baseline output gains
+  are +0 dB front / -2 dB rear (rear amps also lower; rears are delayed
+  reflection channels).
+- Setting the B&W v3 treble bands to Harman levels (6300 -4.0, 10000 -4.0,
+  16000 -3.0) made the noise all but disappear — on par with the Harman tune.
+  Tested with source paused, engine off, blower off. Noise was present in all
+  speakers, less noticeable in front woofers. Amp gains ~50% front / ~33%
+  rear; front speaker output 11 V AC at volume 17 (normal listening 10-12).
+- Conclusion: fixed electronic noise floor upstream/downstream of the EQ,
+  raised ~12 dB more in the treble by B&W boosts (+8.5/+7.2) than Harman cuts
+  (-4/-4). Not clipping and not alternator whine (engine off).
+- Practical consequence: avoid large positive HF graphic boosts. Either fix
+  gain staging/source noise (need full signal chain) or cap 6.3/10/16 kHz near
+  Harman/neutral and accept extra 6.3-10 kHz residual. Starting compromise:
+  input PEQ OFF, DSP output gains +0 dB FR / -2 dB RR, graphic 6300 -2.0,
+  10000 -2.0, 16000 -2.0 (keep 4000 -10.0 and all bass/mid v3 values); tune up
+  only until noise becomes audible. Re-measure after choosing a setting.
+
 ### Test results (Dec 24 2026)
 - Noise does NOT change with the volume dial.
 - Test 1 (input PEQ 160 Hz +9 off): no change.
