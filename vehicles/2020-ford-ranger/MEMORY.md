@@ -210,6 +210,22 @@ within <=0.9 dB (max @4 kHz).
   -5 Q2.0). Graphic range -10.0..+8.5; input PEQ +9 within limits. Watch
   input clipping/limiter; re-measure 2-3 moving-mic ALL4 captures.
 
+## Distortion report — B&W tune (Dec 24 2026)
+User reports high-pitched distortion with the B&W tune; switching back to the
+Harman curve tune eliminates it.
+- Likely causes: (a) if V3 loaded, input PEQ 160 Hz +9 dB Q3.0 stacks with
+  graphic 160 +4.2 — that is +18.7 dB at 160 Hz relative to Harman's -5.5,
+  risking input/midbass clipping; (b) V2/V3 treble boosts 6.3 kHz +8.5
+  (+12.5 dB vs Harman -4), 10 kHz +7.2 (+11.2 dB vs Harman -4), 16 kHz +1.8;
+  rear outputs don't get the front 5600 PEQ, so they see the full boost;
+  (c) general headroom/clipping (check input/output saturation LEDs).
+- ACTION: HOLD B&W v3/high treble boosts at loud volume; do isolation tests at
+  moderate level: turn input PEQ off if V3; restore Harman treble (1.6k +2,
+  2.5k +2, 4k -4, 6.3k -4, 10k -4, 16k -3) to see if distortion stops; lower
+  source/master 6-8 dB to test headroom. Do not keep running +7/+8.5 dB treble
+  boosts — tweeter/amp damage possible. A safer B&W variant may need Harman
+  treble rolloff or much smaller presence boosts with 6+ dB headroom.
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl
