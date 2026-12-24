@@ -9,6 +9,8 @@ In order of signal
 
 3. Soundstream Premium Bass Processor BX-LOC 4https://soundstream.com/products/bx-loc4
   - Used for the bass restoration/adding subwoofer in future
+  - Front full-range output feeds the DSP; bass restoration affects only the
+    sub output (verified by user measurement), so it is not in the noise path.
 
 4. PRV Audio DSP2.4X  https://prvaudio.com/products/dsp-2-4x-4-channel-digital-signal-processor-car-audio-dsp/
   - Master Output volume 100%

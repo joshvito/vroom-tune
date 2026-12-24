@@ -261,9 +261,11 @@ Reviewed `signal-chain.md`:
 - Concerns: two active line-converter/processor stages in series. BX-LOC4 is
   a digital bass restoration processor + line driver (up to 9 V out), kept
   for bass restoration/future subwoofer. BX-LOC4 may be redundant for the
-  current 4-speaker system and its active stage/bass processing a noise
-  suspect. MTLOC4 has per-channel gain, clip LED, input load (20/60/20k) and
-  ground isolation (ISO/GND) switch; check those too.
+  current 4-speaker system and its active stage a noise suspect, though user
+  verified bass restoration affects only the sub output — the DSP is fed by
+  the front full-range output, so bass restoration is NOT in the noise path.
+  MTLOC4 has per-channel gain, clip LED, input load (20/60/20k) and ground
+  isolation (ISO/GND) switch; check those too.
 - Voltage measurements at HU vol 17, 1 kHz 0 dB sine (Dec 24 2026; updated
   signal-chain.md): MTLOC4 out 2.66 Vpp (0.94 V RMS), BX-LOC4 out 2.0 Vpp
   (0.71 V RMS), DSP front out 1.4 Vpp (0.495 V RMS, gain 0 dB), rear out
