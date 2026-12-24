@@ -49,6 +49,21 @@ Source: headunit volume at 17
 - Soundstream Amp Front Output 26.6v Pk-Pk
 - Soundstream Amp Rear Output 11.6v Pk-Pk
 
+# Gain-staging update (Dec 24 2026, B&W v3)
+- At head-unit volume 17, BX-LOC4 output was raised to 3.72 Vpp (DSP input).
+- DSP outputs at volume 17: channels 1/2 (front) 3.12 Vpp, channels 3/4
+  (rear) 2.56 Vpp.
+- DSP outputs clean up to head-unit volume 20: front 5.28 Vpp, rear 4.28 Vpp
+  (DSP absolute max is 5.6 Vpp; only ~0.5 dB headroom at volume 20).
+- Amp gain reduced; front output ~30 Vpp at volume 17, rear slightly less.
+- Result: B&W 803 D3 v3 tune now has no objectionable noise — only a barely
+  audible low hiss (source paused, engine/blower off). Increased clean input
+  into DSP + reduced amp gain improved SNR ~6 dB.
+- Caution: do not exceed volume 20 without rechecking DSP output/clipping;
+  1 kHz sine does not exercise the v3 +9 dB input PEQ at 160 Hz + graphic
+  boosts. Verify DSP saturation/output indicators with bass-heavy music and
+  consider setting the DSP limiter.
+
 # Next gain-staging action (after DSP noise localized)
 - DSP internal noise is independent of RCA input; raising clean input voltage
   improves signal-to-noise relative to that noise.

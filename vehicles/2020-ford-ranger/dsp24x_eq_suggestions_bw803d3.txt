@@ -301,6 +301,21 @@ boost as a safer B&W variant).
   10000 -2.0, 16000 -2.0 (keep 4000 -10.0 and all bass/mid v3 values); tune up
   only until noise becomes audible. Re-measure after choosing a setting.
 
+### Noise resolved by gain staging (Dec 24 2026) — V3 usable
+Raising clean DSP input and reducing amp gain lowered the DSP noise floor:
+- BX-LOC4 output = 3.72 Vpp into DSP at HU vol 17.
+- DSP outputs at vol 17: front 3.12 Vpp, rear 2.56 Vpp.
+- DSP outputs clean to vol 20: front 5.28 Vpp, rear 4.28 Vpp (5.6 Vpp max).
+- Amp output at vol 17: front ~30 Vpp, rear slightly less.
+- Result: running B&W v3, objectionable noise is gone; only a barely audible
+  low hiss remains (source paused, engine/blower off). No need to cap V3
+  treble if this residual hiss is acceptable at normal listening levels.
+CAUTION: only ~0.5 dB DSP output headroom at volume 20 on a 1 kHz sine; the
+1 kHz test does not include the v3 input PEQ +9 dB at 160 Hz / graphic boost.
+Check DSP saturation with bass-heavy music, keep vol <=20, and consider the
+limiter. NEXT: re-measure V3 (2-3 moving-mic ALL4 captures) to verify whether
+the 160 Hz and 4 kHz residuals improved; V3 is still unmeasured.
+
 ### Noise source localized to the DSP (Dec 24 2026)
 - Unplugging DSP RCA inputs did NOT change the noise -> upstream head unit,
   DS18 MTLOC4 and BX-LOC4 are ruled out.
