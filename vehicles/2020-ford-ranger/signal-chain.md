@@ -49,3 +49,17 @@ Source: headunit volume at 17
 - Soundstream Amp Front Output 26.6v Pk-Pk
 - Soundstream Amp Rear Output 11.6v Pk-Pk
 
+# Next gain-staging action (after DSP noise localized)
+- DSP internal noise is independent of RCA input; raising clean input voltage
+  improves signal-to-noise relative to that noise.
+- Current DSP input = BX-LOC4 front output = 2.0 Vpp (0.71 V RMS) at HU vol 17.
+- DSP max input = 5.6 Vpp (2.0 V RMS). Aim for 4.0 Vpp (1.41 V RMS) at DSP
+  input with 0 dB 1 kHz sine at vol 17 (+6 dB over current), keeping >=2.9 dB
+  headroom; never exceed 5.6 Vpp at max volume. Verify DSP input saturation
+  LED off and MTLOC4/BX-LOC4 clip LEDs off.
+- DSP output will roughly double (front 1.4 -> ~2.8 Vpp, rear 1.12 -> ~2.2 Vpp),
+  still below 5.6 Vpp max. Reduce amp gains to restore the original max levels
+  at vol 17 (front ~26.6 Vpp, rear ~11.6 Vpp; recheck with 1 kHz sine and keep
+  amp clipping LEDs off). Expected ~6 dB improvement in the DSP noise floor
+  relative to music, but still not enough for +8.5/+7.2 dB treble boosts.
+

@@ -304,6 +304,17 @@ Reviewed `signal-chain.md`:
   (5) only then use a capped-HF B&W variant (Harman-level treble removed the
   noise; raise HF boosts only as far as noise allows).
 
+## DSP input headroom / SNR improvement plan (Dec 24 2026)
+DSP internal noise is fixed relative to RCA input (unplugging RCAs did not
+change it), so raising clean upstream signal into the DSP and reducing amp
+gain afterward improves SNR relative to DSP noise. Current DSP input 2.0 Vpp
+(0.71 V RMS) at HU vol 17; DSP max 5.6 Vpp (2.0 V RMS). Target 4.0 Vpp
+(1.41 V RMS) at vol 17 with 0 dB 1 kHz sine (+6 dB), leaving ~2.9 dB headroom
+and checking DSP input saturation / LOC+LOC clip LEDs. DSP output doubles
+(front 1.4->~2.8 Vpp, rear 1.12->~2.2 Vpp) still under 5.6 Vpp; lower amp
+gains to restore original 26.6 Vpp front / 11.6 Vpp rear at vol 17. Expected
+~6 dB less DSP noise at same music level; still requires capped B&W treble.
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl
