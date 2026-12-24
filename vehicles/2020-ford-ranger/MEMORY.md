@@ -226,6 +226,16 @@ Harman curve tune eliminates it. User confirmed the loaded B&W slot is V3
   source/master 6-8 dB to test headroom. Do not keep running +7/+8.5 dB treble
   boosts — tweeter/amp damage possible. A safer B&W variant may need Harman
   treble rolloff or much smaller presence boosts with 6+ dB headroom.
+- TEST RESULTS (Dec 24 2026): noise does NOT change with the volume dial.
+  Test 1 (input PEQ 160 Hz +9 off): no change. Test 2 (6300 +2.0, 10000 +2.0,
+  16000 0): lower noise floor, not gone. Test 3 (front/rear lowered to -9/-11
+  dB): lower, still present. This is NOT signal clipping/limiter: it behaves
+  like a volume-independent high-frequency noise floor amplified by the
+  6.3/10 kHz boosts (+12.5/+11.2 dB vs Harman). Reassess as noise-floor issue,
+  not transient distortion. Need source/ground isolation (source muted/off,
+  engine off vs on, RPM-synchronous whine? DSP-only with RCA unplugged) and a
+  test with treble at Harman values while keeping B&W mids/bass. Input PEQ 160
+  is ruled out as the distortion cause; keep it off for now (headroom).
 
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)

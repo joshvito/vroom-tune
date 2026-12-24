@@ -281,3 +281,17 @@ Do NOT keep running +7/+8.5 dB treble boosts at high volume; tweeter/amp
 damage is possible. Resume only after verifying limiter/clip indicators and
 leaving 6+ dB headroom (or accept Harman treble rolloff / reduced presence
 boost as a safer B&W variant).
+
+### Test results (Dec 24 2026)
+- Noise does NOT change with the volume dial.
+- Test 1 (input PEQ 160 Hz +9 off): no change.
+- Test 2 (6300 +2.0, 10000 +2.0, 16000 0): lower noise floor, not eliminated.
+- Test 3 (front/rear gains -9/-11 dB): lower, still present.
+Interpretation: not signal clipping/limiter. The volume-independent,
+HF-boost-sensitive behavior points to a high-frequency noise floor (DSP/DAC,
+amp gain, power/ground, or source noise) being amplified ~11-12.5 dB more
+than Harman by the 6.3/10 kHz boosts. Input PEQ 160 is ruled out; leave off.
+Next isolation: source muted/off, engine off vs running, RPM-synchronous
+whine, and treble set to Harman values while keeping B&W mids/bass. Check
+amplifier input gain staging and grounds; then design a capped-treble B&W
+variant (small/no HF boost above the B&W target) instead of +7-8.5 dB boosts.
