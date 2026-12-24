@@ -248,6 +248,25 @@ Harman curve tune eliminates it. User confirmed the loaded B&W slot is V3
   test with treble at Harman values while keeping B&W mids/bass. Input PEQ 160
   is ruled out as the distortion cause; keep it off for now (headroom).
 
+## Noise localized to DSP itself (Dec 24 2026)
+User set DSP back to B&W v3 to hear noise clearly and tested:
+- Unplugging DSP RCA inputs did NOT affect the noise (rules out head unit,
+  DS18 MTLOC4, BX-LOC4, and RCA pickup as sources).
+- Turning DSP outputs OFF removed the noise (rules out amp self-noise; amp
+  stays powered but receives no signal).
+- Conclusion: the noise floor is generated inside the PRV DSP 2.4X
+  (input/ADC/digital processing before the output mute) and is amplified by
+  the B&W +8.5/+7.2 dB HF boosts relative to Harman's -4 dB cuts. It is not
+  clipping, not the input PEQ, not the bass processor, and not upstream noise.
+- Practical implication: cannot fix by bypassing LOC/bass processor or gain
+  staging upstream. Avoid large HF boosts; either cap B&W treble near
+  Harman/neutral, check DSP power/ground/shield quality, or use a lower-noise
+  DSP. Test ladder: start at Harman treble (-4/-4/-3) for noise parity, then
+  raise 6300/10000/16000 in ~1 dB steps until noise becomes audible. Keep
+  input PEQ OFF for now. A specific unit defect is still possible if noise is
+  unusually loud even with flat/Harman treble; compare with another DSP/bench
+  supply if convenient.
+
 ## Signal-chain review and noise action plan (Dec 24 2026)
 Reviewed `signal-chain.md`:
 - Factory 8" head unit -> DS18 MTLOC4 (2.5 V out at HU vol 17, 1 kHz sine)

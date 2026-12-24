@@ -301,6 +301,21 @@ boost as a safer B&W variant).
   10000 -2.0, 16000 -2.0 (keep 4000 -10.0 and all bass/mid v3 values); tune up
   only until noise becomes audible. Re-measure after choosing a setting.
 
+### Noise source localized to the DSP (Dec 24 2026)
+- Unplugging DSP RCA inputs did NOT change the noise -> upstream head unit,
+  DS18 MTLOC4 and BX-LOC4 are ruled out.
+- Turning DSP outputs OFF removed the noise -> amp self-noise ruled out.
+- Therefore the noise floor is inside the PRV DSP 2.4X before its output mute
+  (analog input/ADC/digital processing), and the B&W +8.5/+7.2 dB HF boosts
+  amplify it relative to Harman's -4 dB cuts.
+- Consequence: no upstream gain-staging fix. Use a noise-safe treble cap.
+  Confirmed quiet baseline = Harman treble (-4/-4/-3). Test increasing
+  6300/10000/16000 about 1 dB at a time and stop before noise is audible
+  (test with source paused, engine/blower off as worst case). Keep input PEQ
+  OFF and DSP output gains +0 dB FR / -2 dB RR; keep 4000 -10.0 and B&W
+  bass/mid values. If noise is unusually loud even flat, suspect a DSP unit
+  or power/ground issue (bench-test with a clean supply if possible).
+
 ### Test results (Dec 24 2026)
 - Noise does NOT change with the volume dial.
 - Test 1 (input PEQ 160 Hz +9 off): no change.
