@@ -248,6 +248,31 @@ Harman curve tune eliminates it. User confirmed the loaded B&W slot is V3
   test with treble at Harman values while keeping B&W mids/bass. Input PEQ 160
   is ruled out as the distortion cause; keep it off for now (headroom).
 
+## Signal-chain review and noise action plan (Dec 24 2026)
+Reviewed `signal-chain.md`:
+- Factory 8" head unit -> DS18 MTLOC4 (2.5 V out at HU vol 17, 1 kHz sine)
+  -> Soundstream BX-LOC4 bass processor/line driver -> PRV DSP2.4X (master
+  100%, out +0 dB FR / -2 dB RR, no limiter, rear HPF unspecified) ->
+  Soundstream PN4.3500DX (front gain ~50-55%, 10.5-11 V at front speakers at
+  vol 17; rear gain ~33%) -> Pioneer TS-Z65CH front, TS-A1681F rear.
+- Power/ground uses a 4-GA battery/chassis feed to a distribution block with
+  0.01 ohm to battery ground, 8-GA to amp, 16-GA fused feeds to HU/LOC, bass
+  processor, DSP; star ground is good.
+- Concerns: two active line-converter/processor stages in series. BX-LOC4 is
+  a digital bass restoration processor + line driver (up to 9 V out); DSP
+  2.4X max I/O is 5.6 Vpp (about 2.0 V RMS). MTLOC4's 2.5 V at vol 17 already
+  exceeds DSP max if passed unattenuated. Verify levels/clip LEDs at every
+  stage; BX-LOC4 may be redundant and its line-driver gain/bass processing a
+  likely noise source. MTLOC4 has per-channel gain, clip LED, input load
+  (20/60/20k) and ground isolation (ISO/GND) switch; check those too.
+- Diagnostic order: (1) measure 1 kHz sine levels at MTLOC4 out, BX-LOC4
+  full-range out, DSP in/out at max/normal volume with processing off and
+  keep DSP input <= ~2 V RMS, no saturation LED; (2) temporarily bypass
+  BX-LOC4 (MTLOC4 -> DSP) and listen for noise; (3) unplug DSP RCA inputs to
+  separate source/LOC noise from DSP/amp; (4) test amp vs DSP gain staging;
+  (5) only then use a capped-HF B&W variant (Harman-level treble removed the
+  noise; raise HF boosts only as far as noise allows).
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl
