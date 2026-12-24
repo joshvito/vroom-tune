@@ -5,9 +5,10 @@ In order of signal
   - with volume at 17
 
 2. LOC DS18 MTLOC4 https://ds18.com/products/mtloc4
-  - 2.5v output with head unit volume at 17 playing 1k Hz sine wave
+  - RCA Output is 2.5v Pk-Pk with head unit volume at 17 playing 1k Hz sine wave
 
 3. Soundstream Premium Bass Processor BX-LOC 4https://soundstream.com/products/bx-loc4
+  - Used for the bass restoration/adding subwoofer in future
 
 4. PRV Audio DSP2.4X  https://prvaudio.com/products/dsp-2-4x-4-channel-digital-signal-processor-car-audio-dsp/
   - Master Output volume 100%
