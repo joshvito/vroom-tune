@@ -327,6 +327,34 @@ and checking DSP input saturation / LOC+LOC clip LEDs. DSP output doubles
 gains to restore original 26.6 Vpp front / 11.6 Vpp rear at vol 17. Expected
 ~6 dB less DSP noise at same music level; still requires capped B&W treble.
 
+## Verification: B&W v3 measured (file named v4) (Dec 24 2026)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-bw_hybrid-v4.mdat`
+(file named v4 but user confirms it is the v3 tune with input PEQ 160 +9 dB).
+3 moving-mic captures 4:07:39, 4:08:12, 4:08:49 PM (33-37 s apart); repeat
+differences <=1.4 dB at the 15 bands. Extracted to
+`analysis/measurements_bw_v4.pkl`.
+
+Mean residual vs B&W target (anchored 1 kHz; positive = measured BELOW target
+/ needs boost, negative = measured hot):
+25 +5.2, 40 +6.2, 63 +8.4, 100 -1.0, 160 +1.3, 250 -2.1, 400 +2.7,
+630 +2.3, 1000 0.0, 1600 +2.4, 2500 +5.3, 4000 +1.1, 6300 +5.3,
+10000 +0.5, 16000 +4.3.
+
+Findings:
+- V3 fixes worked: 160 Hz residual +9.1 -> +1.3; 4000 Hz residual -4.7 ->
+  +1.1 (both inside +/-3). Input PEQ 160 +9 active and effective.
+- Remaining out-of-tolerance (mids/highs +/-3): 2500 +5.3, 6300 +5.3,
+  16000 +4.3. Bass tolerance +/-5: 25 +5.2 borderline, 40 +6.2, 63 +8.4.
+- MEASUREMENT CAVEAT: v4 absolute 1 kHz SPL ~63.5 dB vs v2 ~69.6 dB (~6 dB
+  lower), and v4-v2 relative response at UNCHANGED bands dropped 5-7 dB in
+  25-63 Hz, ~5 dB at 2500, ~3 dB at 16000, while 160/4000 moved as expected.
+  6300 worsened -3.9 dB despite +1.4 boost, likely spill from the 4000 cut
+  (-4.7). Bass discrepancy may be mic-path/session variance (historically
+  ~10 dB in 25-63 Hz), different measurement volume/head-unit loudness, or
+  amp bass-boost/crossover change. Verify capture conditions or repeat a
+  session before retuning bass; tentative next highs: raise 2500 and 16000,
+  and manage 4000/6300 overlap (6300 max +12 clamps ~+3.5 of +5.3 residual).
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl

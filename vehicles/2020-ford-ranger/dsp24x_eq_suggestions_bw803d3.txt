@@ -250,6 +250,37 @@ fills the observed 140-198 Hz dip with only ~+1 dB spill at 100/250 Hz.
 Watch input clipping/limiter with the +9 dB boost; lower master/output gain a
 little if needed. Re-measure 2-3 moving-mic ALL4 captures and verify.
 
+## Verification: B&W v3 measured, file named v4 (Dec 24 2026)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-bw_hybrid-v4.mdat`
+— 3 moving-mic captures 4:07:39, 4:08:12, 4:08:49 PM (file named v4 but user
+confirms it is the V3 tune with input PEQ 160 Hz +9 dB). Repeat differences
+<=1.4 dB at the 15 bands.
+
+V4/V3 mean residual vs B&W target (anchored 1 kHz; positive = measured BELOW
+target / needs boost):
+  band  residual   |  band  residual
+   25    +5.2      |  1600    +2.4
+   40    +6.2      |  2500    +5.3
+   63    +8.4      |  4000    +1.1
+  100    -1.0      |  6300    +5.3
+  160    +1.3      | 10000    +0.5
+  250    -2.1      | 16000    +4.3
+  400    +2.7      |
+  630    +2.3      |
+ 1000     0.0      |
+
+- V3 fixes confirmed: 160 Hz +9.1 -> +1.3 and 4000 Hz -4.7 -> +1.1, both
+  inside +/-3 dB. Input PEQ 160 +9 is active/effective.
+- Still out of tolerance: 2500 +5.3, 6300 +5.3, 16000 +4.3 (mids/highs
+  +/-3); bass 25 +5.2 borderline, 40 +6.2, 63 +8.4 (bass tolerance +/-5).
+- CAVEAT: this capture is ~6 dB lower overall at 1 kHz than v2 (~63.5 vs
+  69.6 dB SPL), and unchanged bands dropped 5-7 dB in bass, ~5 dB at 2500,
+  ~3 dB at 16000 relative to v2. 6300 dropped 3.9 dB despite +1.4 boost,
+  likely spill from the 4000 cut. Verify measurement volume/mic path and
+  amp bass boost/crossovers; repeat a session before retuning bass. Hold
+  further EQ changes until the discrepancy is explained (tentatively raise
+  2500/16000 and adjust 4000/6300 overlap, not bass).
+
 ## IMPORTANT: High-pitched distortion reported (Dec 24 2026)
 User reports high-pitched distortion with the B&W tune; switching back to the
 Harman curve tune makes it go away. User confirmed the loaded B&W slot is V3
