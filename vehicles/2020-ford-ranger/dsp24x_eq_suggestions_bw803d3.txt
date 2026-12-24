@@ -313,7 +313,8 @@ Raising clean DSP input and reducing amp gain lowered the DSP noise floor:
 CAUTION: only ~0.5 dB DSP output headroom at volume 20 on a 1 kHz sine; the
 1 kHz test does not include the v3 input PEQ +9 dB at 160 Hz / graphic boost.
 Check DSP saturation with bass-heavy music, keep vol <=20, and consider the
-limiter. NEXT: re-measure V3 (2-3 moving-mic ALL4 captures) to verify whether
+limiter. User confirmed loaded v3 includes the input PEQ 160 Hz +9 dB Q3.0.
+NEXT: re-measure V3 (2-3 moving-mic ALL4 captures) to verify whether
 the 160 Hz and 4 kHz residuals improved; V3 is still unmeasured.
 
 ### Noise source localized to the DSP (Dec 24 2026)

@@ -312,9 +312,9 @@ reduced: front ~30 Vpp at vol 17, rear slightly less. Running full B&W v3
 tune, noise is gone except barely audible low hiss (source paused, engine and
 blower off). Keep volume <=20 unless rechecking; 1 kHz test doesn't exercise
 v3 +9 dB input PEQ 160 Hz + graphic boosts, so verify saturation with
-bass-heavy music/limiter. NEXT: confirm current v3 includes input PEQ +9 and
-capture 2-3 moving-mic ALL4 RTA measurements of v3 to verify 160/4k residual
-fix and finalize B&W curve.
+bass-heavy music/limiter. User confirmed the loaded v3 tune includes the input PEQ
+160 Hz +9 dB Q3.0. NEXT: capture 2-3 moving-mic ALL4 RTA measurements of v3
+to verify 160/4k residual fix and finalize B&W curve.
 
 ## DSP input headroom / SNR improvement plan (Dec 24 2026)
 DSP internal noise is fixed relative to RCA input (unplugging RCAs did not
