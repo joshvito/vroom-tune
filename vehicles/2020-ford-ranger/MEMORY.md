@@ -259,12 +259,22 @@ Reviewed `signal-chain.md`:
   0.01 ohm to battery ground, 8-GA to amp, 16-GA fused feeds to HU/LOC, bass
   processor, DSP; star ground is good.
 - Concerns: two active line-converter/processor stages in series. BX-LOC4 is
-  a digital bass restoration processor + line driver (up to 9 V out); DSP
-  2.4X max I/O is 5.6 Vpp (about 2.0 V RMS). MTLOC4's 2.5 V at vol 17 already
-  exceeds DSP max if passed unattenuated. Verify levels/clip LEDs at every
-  stage; BX-LOC4 may be redundant and its line-driver gain/bass processing a
-  likely noise source. MTLOC4 has per-channel gain, clip LED, input load
-  (20/60/20k) and ground isolation (ISO/GND) switch; check those too.
+  a digital bass restoration processor + line driver (up to 9 V out), kept
+  for bass restoration/future subwoofer. BX-LOC4 may be redundant for the
+  current 4-speaker system and its active stage/bass processing a noise
+  suspect. MTLOC4 has per-channel gain, clip LED, input load (20/60/20k) and
+  ground isolation (ISO/GND) switch; check those too.
+- Voltage measurements at HU vol 17, 1 kHz 0 dB sine (Dec 24 2026; updated
+  signal-chain.md): MTLOC4 out 2.66 Vpp (0.94 V RMS), BX-LOC4 out 2.0 Vpp
+  (0.71 V RMS), DSP front out 1.4 Vpp (0.495 V RMS, gain 0 dB), rear out
+  1.12 Vpp (0.396 V RMS, -2 dB), amp front out 26.6 Vpp (9.4 V RMS), rear out
+  11.6 Vpp (4.1 V RMS). DSP max I/O is 5.6 Vpp so input has ~9 dB headroom;
+  no clipping. Front amp voltage gain ~19x (25.6 dB; ~22 W into 4 ohm, far
+  below 170 W rating) and rear ~10.4x (20.3 dB). Rear HPF 276 Hz LR24.
+  Correction: earlier "2.5 V" was peak-to-peak, not RMS; no DSP input
+  overload. Since treble EQ changes the noise (while amp noise would be
+  post-EQ and unaffected), the noise enters before/at the DSP EQ: HU/LOC/
+  BX-LOC4/DSP input stage. Bypass BX-LOC4 and unplug DSP RCAs to localize.
 - Diagnostic order: (1) measure 1 kHz sine levels at MTLOC4 out, BX-LOC4
   full-range out, DSP in/out at max/normal volume with processing off and
   keep DSP input <= ~2 V RMS, no saturation LED; (2) temporarily bypass

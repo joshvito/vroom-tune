@@ -1,4 +1,4 @@
-# Signal chain 
+# Signal chain
 In order of signal
 
 1. Ford factory headunit color 8" color touchscreen model
@@ -14,7 +14,7 @@ In order of signal
   - Master Output volume 100%
   - Channel gains at 0db fronts(Outputs 1,2), -2db rears (Outputs 3,4)
   - no limiter set
-  - Rear (Outputs 3,4) HPF xxx xxx
+  - Rear (Outputs 3,4) HPF 276Hz LR24
 
 5. Soundstream Picasso Nano PN4.3500DX https://soundstream.com/products/pn4-3500dx
   - with volume at 17 on head unit, playing 1k Hz sine wave
@@ -35,4 +35,15 @@ In order of signal
     - head unit + DS18 LOC chained off same power/ground run
     - Soundstream Bass processor (1 amp fuse)
     - PRV DSP (1 amp fuse)
+
+# Measurements
+Source: headunit volume at 17
+ - playing 1k Hz sine wave test tone (0db)
+
+- LOC DS18 Output Voltage 2.66v Pk-Pk
+- Soundstream Bass Processor Output 2v Pk-Pk
+- PRV DSP Outputs1,2 (front) 1.4v Pk-Pk (Gain set to 0db)
+- PRV DSP Outputs3,4 (rear) 1.12v Pk-Pk (Gain set to -2db)
+- Soundstream Amp Front Output 26.6v Pk-Pk
+- Soundstream Amp Rear Output 11.6v Pk-Pk
 
