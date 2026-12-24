@@ -252,7 +252,8 @@ little if needed. Re-measure 2-3 moving-mic ALL4 captures and verify.
 
 ## IMPORTANT: High-pitched distortion reported (Dec 24 2026)
 User reports high-pitched distortion with the B&W tune; switching back to the
-Harman curve tune makes it go away.
+Harman curve tune makes it go away. User confirmed the loaded B&W slot is V3
+(with the 160 Hz +9 dB Q3.0 input PEQ active).
 
 Most likely causes (check in this order):
 1. V3 input PEQ at 160 Hz (+9 dB Q3.0), if V3 is loaded — remove/turn OFF this

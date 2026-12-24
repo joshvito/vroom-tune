@@ -212,7 +212,8 @@ within <=0.9 dB (max @4 kHz).
 
 ## Distortion report — B&W tune (Dec 24 2026)
 User reports high-pitched distortion with the B&W tune; switching back to the
-Harman curve tune eliminates it.
+Harman curve tune eliminates it. User confirmed the loaded B&W slot is V3
+(input PEQ 160 Hz +9 dB Q3.0 active).
 - Likely causes: (a) if V3 loaded, input PEQ 160 Hz +9 dB Q3.0 stacks with
   graphic 160 +4.2 — that is +18.7 dB at 160 Hz relative to Harman's -5.5,
   risking input/midbass clipping; (b) V2/V3 treble boosts 6.3 kHz +8.5
