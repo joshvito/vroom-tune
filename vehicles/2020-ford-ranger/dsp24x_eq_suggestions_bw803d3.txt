@@ -273,9 +273,11 @@ target / needs boost):
   inside +/-3 dB. Input PEQ 160 +9 is active/effective.
 - Still out of tolerance: 2500 +5.3, 6300 +5.3, 16000 +4.3 (mids/highs
   +/-3); bass 25 +5.2 borderline, 40 +6.2, 63 +8.4 (bass tolerance +/-5).
-- CAVEAT: this capture is ~6 dB lower overall at 1 kHz than v2 (~63.5 vs
-  69.6 dB SPL), and unchanged bands dropped 5-7 dB in bass, ~5 dB at 2500,
-  ~3 dB at 16000 relative to v2. 6300 dropped 3.9 dB despite +1.4 boost,
+- CAVEAT: this capture was at head-unit volume 15 vs 17 for v2, explaining
+  the ~6 dB lower overall 1 kHz level (~63.5 vs 69.6 dB SPL). Unchanged bands
+  still dropped 5-7 dB in bass, ~5 dB at 2500, ~3 dB at 16000 relative to
+  v2; check Ford loudness/speed-comp EQ, amp bass boost @45Hz and mic path/
+  session bass variance before retuning bass. 6300 dropped 3.9 dB despite +1.4 boost,
   likely spill from the 4000 cut. Verify measurement volume/mic path and
   amp bass boost/crossovers; repeat a session before retuning bass. Hold
   further EQ changes until the discrepancy is explained (tentatively raise

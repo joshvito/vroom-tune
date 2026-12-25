@@ -345,9 +345,12 @@ Findings:
   +1.1 (both inside +/-3). Input PEQ 160 +9 active and effective.
 - Remaining out-of-tolerance (mids/highs +/-3): 2500 +5.3, 6300 +5.3,
   16000 +4.3. Bass tolerance +/-5: 25 +5.2 borderline, 40 +6.2, 63 +8.4.
-- MEASUREMENT CAVEAT: v4 absolute 1 kHz SPL ~63.5 dB vs v2 ~69.6 dB (~6 dB
-  lower), and v4-v2 relative response at UNCHANGED bands dropped 5-7 dB in
-  25-63 Hz, ~5 dB at 2500, ~3 dB at 16000, while 160/4000 moved as expected.
+- MEASUREMENT CAVEAT: v4 was captured at head-unit volume 15 vs 17 for v2,
+  which explains the ~6 dB lower overall 1 kHz SPL (~63.5 vs ~69.6 dB) if
+  head-unit gain is ~3 dB/step. Relative response at UNCHANGED bands still
+  dropped 5-7 dB in 25-63 Hz, ~5 dB at 2500, ~3 dB at 16000, while 160/4000
+  moved as expected; check Ford loudness/speed-comp EQ and amp bass boost
+  @45Hz, plus mic path/session bass variance, before retuning bass.
   6300 worsened -3.9 dB despite +1.4 boost, likely spill from the 4000 cut
   (-4.7). Bass discrepancy may be mic-path/session variance (historically
   ~10 dB in 25-63 Hz), different measurement volume/head-unit loudness, or
