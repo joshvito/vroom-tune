@@ -97,3 +97,12 @@ Source: headunit volume at 17
 - V4 applied and measured at 1:28-1:29 PM (3 moving-mic captures, vol 17).
 - All December 23/24/26 captures are same DS18 MTLOC4 chain. Only Aug 19
   baseline predates the DS18 swap.
+
+# B&W V5 measurement note (Dec 26 2026)
+- V5 applied cumulatively on V4 and measured 2:00:29-2:01:39 PM (3 moving-mic
+  captures, vol 17): input PEQ 160 +12 Q3.0, graphic 63 +2.7, 2500 +1.8,
+  6300 +11.0; V4 values retained (100 -9.2, 250 -12.0, 4000 -12.0,
+  10000 +4.0). Only 100 (-4.3) and 4000 (-3.5) remain out of tolerance.
+- V6 candidate: cut graphic 100 -9.2 -> -11.5 and graphic 6300 +11.0 -> +9.0;
+  predicts all bands inside tolerance. Keep volume <=20 and verify DSP
+  headroom/noise after applying.

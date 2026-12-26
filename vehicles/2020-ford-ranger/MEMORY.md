@@ -476,6 +476,62 @@ remains ~+3.2 (do not chase 0.2 dB with a band next to the 1 kHz anchor),
 headroom with +12 input PEQ 160 and +5 graphic 63 boost (check saturation/
 limiter with bass-heavy music, vol <=20); slightly more 6300 hiss possible.
 
+## Verification: B&W V5 measured (Dec 26 2026, 3 moving-mic captures)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-803d3v5.mdat`
+(2:00:29, 2:01:02, 2:01:39 PM; repeatability max 1.28 dB at 1600 Hz; 1 kHz
+~61.6-62.2 dB SPL). Extracted to `/tmp/opencode/measurements_803d3v5.pkl`.
+V5 was applied cumulatively on V4 (not a reset to V3): input PEQ 160 +12
+Q3.0, graphic 63 +2.7, 2500 +1.8, 6300 +11.0, with V4 values otherwise
+(100 -9.2, 250 -12.0, 4000 -12.0, 10000 +4.0, etc.).
+
+V5 mean residual vs B&W target (anchored 1 kHz; + = below target/needs boost,
+- = measured hot):
+  band  residual   |  band  residual
+   25    -2.6      |  1600    -0.6
+   40    -2.9      |  2500    +1.0
+   63    +0.3      |  4000    -3.5
+  100    -4.3      |  6300    +0.2
+  160    -0.6      | 10000    -2.3
+  250    -2.0      | 16000    +0.2
+  400    +0.1      |
+  630    +0.9      |
+ 1000     0.0      |
+
+Residual changes V4 -> V5: 25 -6.3, 40 -7.3, 63 -8.0, 100 -5.5, 160 -5.3,
+250 -2.7, 400 -2.7, 630 -2.4, 1k 0, 1600 -2.7, 2500 -2.4, 4000 -3.4,
+6300 -3.4, 10000 -2.6, 16000 -2.0.
+
+- V5 fixed the previous V4 spill: 63 +8.2 -> +0.3, 160 +4.8 -> -0.6,
+  400 +2.8 -> +0.1, 630 +3.3 -> +0.9, 2500 +3.4 -> +1.0, 6300 +3.6 -> +0.2,
+  16000 +2.2 -> +0.2.
+- The measured shifts match the expected cumulative V5 boosts plus a broad
+  ~2.3 dB session/1 kHz offset (almost all bands moved hotter relative to
+  1 kHz) and larger-than-modeled bass spill at 25/40. Bass 25/40 are now hot
+  (-2.6/-2.9) but still inside +/-5.
+- Outstanding out-of-tolerance bands: 100 -4.3 and 4000 -3.5 only.
+  100 shifted hot because the +5 dB 63 Hz boost spills into 100; 4000 is
+  already at the -12 dB graphic limit and shifted hot from 2500/6300 boost
+  spill (+6300 boost also pulls 4 kHz up through broad filter overlap).
+
+V6 candidate (minimal trim from V5; keep input PEQ 160 +12 Q3.0, output PEQs
+and gains unchanged):
+  100 graphic:  -9.2 -> -11.5  (extra cut 2.3; can go to -12.0 max if needed)
+  6300 graphic: +11.0 -> +9.0  (extra cut 2.0; lowers 4000 spill and HF noise)
+Leave 63 +2.7, 160 input PEQ +12, 250 -12.0, 4000 -12.0, 10000 +4.0,
+2500 +1.8, 25 -2.9, 40 -3.5, 400 -2.4, 630 -1.1, 1600 +3.3, 16000 +1.8,
+and all other bands unchanged.
+
+Predicted V6 residuals (Q~0.7 broad-overlap model): 25 -2.4, 40 -2.2,
+63 +2.1, 100 -1.6, 160 +1.2, 250 -1.3, 400 +0.3, 630 +0.9, 1k 0, 1600 -0.5,
+2500 +1.4, 4000 -2.3, 6300 +2.1, 10000 -1.3, 16000 +0.3 -- all inside
+tolerance. 4000 cannot be cut directly (already at -12 graphic limit, and
+the output PEQ 5600 -5 Q2.0 must remain target-independent); trimming 6300
+is the clean path. If 4000 is still hot on remeasure, also trim 2500 +1.8 ->
++0.8 (-1.0 dB). Re-measure 2-3 moving-mic captures at volume 17 after V6;
+watch DSP headroom/limiter with input PEQ +12 and 63 boost (vol <=20) and
+confirm noise does not rise with the 100 cut / 6300 reduction (latter should
+slightly lower HF hiss).
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl
