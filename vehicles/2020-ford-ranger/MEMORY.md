@@ -358,6 +358,73 @@ Findings:
   session before retuning bass; tentative next highs: raise 2500 and 16000,
   and manage 4000/6300 overlap (6300 max +12 clamps ~+3.5 of +5.3 residual).
 
+## Cross-check: Harman vs B&W WIP at volume 17 (Dec 26 2026)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-harmon-vs-803d3.mdat`
+(4 captures, user says all at volume 17, full-spectrum pink noise; settings
+noted by user in `../../20261226-notes.md`). Extracted to
+`/tmp/opencode/measurements_harmon_vs_803d3.pkl` (not committed):
+- #0 12:04:21 PM and #1 12:05:34 PM: Harman profile.
+- #2 12:30:25 PM and #3 12:31:04 PM: B&W WIP (V3) profile.
+Notes settings: Harman input PEQ off, output PEQs 5600 -5 Q2.0 (front) and
+160 -6 Q1.5 (rear), gains 0/0/-8/-8 dB, graphic 25 +6.7, 40 +1.1, 63 +1.0,
+100 +2.9, 160 -5.5, 250 -4.0, 400 -3.0, 630 -2.5, 1k 0, 1.6k +2.0, 2.5k
++1.8, 4k -2.0, 6.3k -4.0, 10k -4.0, 16k -3.0. B&W input PEQ 160 +9.0 Q3.0,
+same output PEQs, gains 0/0/-11/-11 dB, graphic 25 -2.9, 40 -3.5, 63 -2.3,
+100 -4.3, 160 +4.2, 250 -7.8, 400 -2.4, 630 -1.1, 1k 0, 1.6k +3.3, 2.5k
++0.8, 4k -10.0, 6.3k +8.5, 10k +7.2, 16k +1.8.
+
+Repeatability within each pair is fair (Harman max 3.2 dB at 63 Hz; B&W max
+3.1 dB at 2500 Hz), but the two profiles also differ by 3 dB in rear output
+gain (-8 vs -11 dB), so the comparison is not purely EQ.
+
+B&W mean residual vs B&W target (anchored 1 kHz; + = below target / needs
+boost, - = measured hot):
+25 +1.0, 40 +2.3, 63 +4.0, 100 -4.9, 160 -0.5, 250 -5.3, 400 -1.0,
+630 +0.1, 1k 0, 1.6k +0.8, 2.5k +2.6, 4k -3.1, 6.3k +1.2, 10k -3.2,
+16k +0.6.
+- Bass is now inside the +/-5 tolerance at volume 17 (25/40/63 all inside;
+  63 +4.0 is close to the edge) instead of the low volume-15 readings.
+- 160 Hz (-0.5), 2500 (+2.6), 6300 (+1.2), 16000 (+0.6) are good.
+- Out of tolerance in this capture: 100 (-4.9), 250 (-5.3), 4000 (-3.1),
+  10000 (-3.2).
+- Compared with Dec 23 B&W v2 at the same volume 17, unchanged bands moved
+  by ~3-4 dB at 100/250 and ~2.4 dB at 2500 (room-mode/mic-path or protocol
+  differences), while 160 improved by ~9.6 dB with the input PEQ.
+
+Harman mean residual vs Harman target (same sign convention):
+25 -4.8, 40 -4.2, 63 -2.6, 100 -8.7, 160 +6.3, 250 -4.1, 400 +1.2,
+630 +0.6, 1k 0, 1.6k +1.0, 2.5k +4.4, 4k +1.5, 6.3k +12.9, 10k +10.2,
+16k +6.3.
+- This is far from the historically measured Harman hybrid response
+  (e.g. hybrid3/4 ALL4 was near target at 6.3-10 kHz), and it shows a
+  strong 100 Hz peak and 160 Hz dip. The profile-to-profile deltas are
+  broadly consistent with the very broad graphic filters (and bass mode
+  nonlinearity), but the absolute responses look like a different
+  measurement condition/position from the Dec 23-24 moving-mic sessions.
+
+IMPORTANT CAVEAT / QUESTION: if the Dec 26 captures were a stationary-mic
+pink-noise RTA rather than the moving-mic spatial-average protocol used for
+v1-v3, they are NOT comparable to the earlier tuning data: fixed-position
+room modes and HF comb filtering explain both the Harman profile appearing
+10-15 dB low in treble and the 3-4 dB shifts at 100/250. Do not retune from
+this session until measurement protocol is confirmed. If they WERE moving-mic
+captures under the same protocol, something in the acoustic/measurement
+chain changed materially and should be checked (source/pink-noise path,
+head-unit tone/loudness, amp/crossover, DSP output gains/PEQs, mic
+position/orientation/calibration) before trusting the new residuals.
+
+TENTATIVE V4 candidate ONLY if this session is confirmed comparable (or a
+moving-mic repeat reproduces it). Keep input PEQ 160 +9 Q3.0, output PEQs
+and rear gains unchanged; adjust only bands out of tolerance:
+  100  -4.3 -> -8.3   (about -4 dB more cut; leave ~1 dB residual)
+  250  -7.8 -> -12.0  (clamped at -12; ~1 dB residual will remain)
+  4000 -10.0 -> -12.0 (clamped; ~1 dB residual will remain)
+  10000 +7.2 -> +4.2  (about -3 dB cut)
+  6300 +8.5 -> +9.5   (optional +1 dB to offset spill from the cuts at 4k/10k)
+Leave 25-63, 160, 400, 630, 1600, 2500, 16000 unchanged. Watch 6300/top-end
+noise and DSP headroom (still only ~0.5 dB output headroom at volume 20 on
+the 1 kHz test); keep volume <=20.
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl

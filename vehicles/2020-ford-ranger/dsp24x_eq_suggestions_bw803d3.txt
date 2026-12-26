@@ -347,8 +347,8 @@ CAUTION: only ~0.5 dB DSP output headroom at volume 20 on a 1 kHz sine; the
 1 kHz test does not include the v3 input PEQ +9 dB at 160 Hz / graphic boost.
 Check DSP saturation with bass-heavy music, keep vol <=20, and consider the
 limiter. User confirmed loaded v3 includes the input PEQ 160 Hz +9 dB Q3.0.
-NEXT: re-measure V3 (2-3 moving-mic ALL4 captures) to verify whether
-the 160 Hz and 4 kHz residuals improved; V3 is still unmeasured.
+UPDATE: V3 was measured Dec 24 (file named v4, volume 15; see verification
+section above) and cross-checked Dec 26 at volume 17 (see next section).
 
 ### Noise source localized to the DSP (Dec 24 2026)
 - Unplugging DSP RCA inputs did NOT change the noise -> upstream head unit,
@@ -378,3 +378,58 @@ Next isolation: source muted/off, engine off vs running, RPM-synchronous
 whine, and treble set to Harman values while keeping B&W mids/bass. Check
 amplifier input gain staging and grounds; then design a capped-treble B&W
 variant (small/no HF boost above the B&W target) instead of +7-8.5 dB boosts.
+
+
+## Cross-check: Harman vs B&W WIP at volume 17, pink noise (Dec 26 2026)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-harmon-vs-803d3.mdat`
++ `../../20261226-notes.md` (user-notated DSP settings). 4 captures, all at
+head-unit volume 17, full-spectrum pink noise:
+- #0/#1 12:04:21 / 12:05:34 PM = Harman profile
+- #2/#3 12:30:25 / 12:31:04 PM = B&W WIP (V3) profile
+
+Within-pair repeatability: Harman max 3.2 dB (63 Hz); B&W max 3.1 dB
+(2500 Hz). Note profiles differ by 3 dB in rear gain (-8 vs -11 dB) besides
+EQ, so deltas are not purely EQ.
+
+B&W WIP mean residual vs B&W target (anchored 1 kHz; + = below target/needs
+boost, - = measured hot):
+  band  residual   |  band  residual
+   25    +1.0      |  1600    +0.8
+   40    +2.3      |  2500    +2.6
+   63    +4.0      |  4000    -3.1
+  100    -4.9      |  6300    +1.2
+  160    -0.5      | 10000    -3.2
+  250    -5.3      | 16000    +0.6
+  400    -1.0      |
+  630    +0.1      |
+ 1000     0.0      |
+
+- At volume 17, bass 25-63 is inside +/-5 (63 +4.0 near edge), and 160/2500/
+  6300/16000 are good. Out of tolerance: 100 -4.9, 250 -5.3, 4000 -3.1,
+  10000 -3.2.
+- Compared with Dec 23 B&W v2 (same volume 17), unchanged bands shifted
+  ~3-4 dB at 100/250 and ~2.4 dB at 2500; 160 improved ~9.6 dB with input PEQ.
+
+Harman mean residual vs Harman target (same sign convention):
+25 -4.8, 40 -4.2, 63 -2.6, 100 -8.7, 160 +6.3, 250 -4.1, 400 +1.2,
+630 +0.6, 1.6k +1.0, 2.5k +4.4, 4k +1.5, 6.3k +12.9, 10k +10.2, 16k +6.3.
+This is far from historical Harman hybrid verification (which was near target
+at 6.3-10 kHz) and shows a strong 100 Hz peak / 160 Hz dip. Profile deltas
+roughly match the broad graphic filters, but absolute responses look like a
+different measurement condition/position from the Dec 23-24 moving-mic data.
+
+CAVEAT: if these were stationary-mic pink-noise RTA captures rather than
+moving-mic spatial averages, do NOT retune from them; fixed-position modes
+and HF combing explain the Harman mismatch and 3-4 dB shifts at 100/250.
+Confirm protocol (and source/head-unit tone/amp/crossover if moving-mic).
+
+TENTATIVE V4 candidate ONLY if protocol is confirmed comparable or repeated:
+keep input PEQ 160 +9 Q3.0, output PEQs/gains unchanged, and adjust only
+out-of-tolerance bands:
+  100  -4.3 -> -8.3
+  250  -7.8 -> -12.0  (clamped; ~1 dB residual remains)
+  4000 -10.0 -> -12.0 (clamped; ~1 dB residual remains)
+  10000 +7.2 -> +4.2
+  6300 +8.5 -> +9.5   (optional +1 dB to offset spill from 4k/10k cuts)
+Leave 25-63, 160, 400, 630, 1600, 2500, 16000 unchanged. Watch HF noise and
+headroom (only ~0.5 dB DSP output headroom at volume 20 on 1 kHz test).
