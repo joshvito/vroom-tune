@@ -38,6 +38,19 @@ In order of signal
     - Soundstream Bass processor (1 amp fuse)
     - PRV DSP (1 amp fuse)
 
+# LOC history / confound (Dec 26 2026)
+- The Dec 26 2026 Harman-vs-B&W RTA session is the first measurement with the
+  DS18 MTLOC4 in the chain. Earlier captures (Aug 19 Harman hybrid and Dec 23
+  B&W sessions) used a cheaper 4-channel LOC (Amazon ASIN B0GX9RGTF1), which
+  may have rolled off bass and/or treble.
+- Consequence: cross-session/cross-LOC frequency-response comparisons are not
+  reliable. The Dec 26 B&W residuals are the valid current-chain baseline.
+- Check DS18 MTLOC4 settings: input impedance/load selector (20 / 60 / 20k ohm),
+  input select (2ch/4ch), level matching controls, auto turn-on mode, and
+  ground isolation (200 ohm / isolated / grounded), plus clip LED behavior.
+- DS18 MTLOC4 specs: 10 Hz-20 kHz, <0.01% THD, ~4:1 conversion ratio, up to
+  11 V preamp output, selectable input impedance, no bass boost.
+
 # Measurements
 Source: headunit volume at 17
  - playing 1k Hz sine wave test tone (0db)

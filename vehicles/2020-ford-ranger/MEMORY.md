@@ -403,37 +403,38 @@ Harman mean residual vs Harman target (same sign convention):
   measurement condition/position from the Dec 23-24 moving-mic sessions.
 
 PROTOCOL CONFIRMED (user, Dec 26): all 4 captures used the moving-mic method
-around the driver's head position. So the B&W residuals are same-protocol
-data and the tentative V4 below is actionable, with normal moving-mic session
-variance.
+around the driver's head position. So the Dec 26 B&W residuals are valid for
+the current chain.
 
-Why the Harman profile looks so wrong now: current Harman settings were tuned
-Aug 19 2026 and measured near target then; the Dec 23 B&W v1-v3 tuning already
-chased a ~8-10 dB high-frequency deficit present by Dec 23, and the Dec 26
-Harman capture shows a similar (possibly larger) current HF deficit (Harman
-profile graphic cuts at 6.3-16 kHz; B&W WIP boosts +8.5/+7.2 dB and measures
-near target). This points to a real chain/acoustic change since Aug (or a
-stored Harman-profile setting/output-PEQ difference), not a Dec 26 protocol
-change. Do NOT use the current Harman slot as a baseline for B&W; if a Harman
-companion is wanted it needs its own retune. Check stored Harman output
-PEQ/gain and any physical/source change since Aug.
+LOC HARDWARE CHANGED (user, Dec 26): the Dec 26 session is the first with the
+DS18 MTLOC4 in the chain. Earlier captures (Aug 19 Harman and Dec 23 B&W
+sessions; Dec 24 v4 likely also unless swapped earlier) used a cheaper LOC
+(Amazon ASIN B0GX9RGTF1) that may have rolled off bass and/or treble. This is
+a major confounder: cross-session comparisons crossing the LOC swap are not
+valid, and the large Harman mismatch vs Aug (plus B&W session differences at
+100/250 and treble) can be chain/LOC/input-load related rather than an
+acoustic change. Do not use the Aug Harman slot as a B&W baseline; a Harman
+companion would need retuning with the current DS18 chain. Verify DS18
+MTLOC4 settings (input impedance 20/60/20k, 2ch/4ch input, level, isolation,
+clip LED).
 
-Session variance across B&W sessions at same volume 17 (Dec 23 v2 vs Dec 26)
-is ~3-4 dB at 100/250 and ~2-3 dB at 4k/10k, so use conservative partial
-corrections that keep all three sessions inside tolerance.
+Because old captures used a different LOC, size the V4 cut from the Dec 26
+current-chain B&W residuals only (not the old sessions):
+- Dec 26 B&W out of tolerance: 100 -4.9, 250 -5.3, 4000 -3.1, 10000 -3.2.
+- 25-63 inside +/-5, 160 -0.5, 2500 +2.6, 6300 +1.2, 16000 +0.6.
 
-V4 candidate (actionable): keep input PEQ 160 +9 Q3.0, output PEQs and rear
-gain unchanged; adjust only bands out of tolerance, sizing cuts so Dec 23 /
-v4 / Dec 26 sessions all land within +/-3:
-  100  -4.3 -> -7.3   (cut 3.0; brings Dec26 -4.9 to ~-1.9, old -1.7 to +1.3)
-  250  -7.8 -> -12.0  (cut 4.2, limit; Dec26 -5.3 to ~-1.1, old/v4 inside)
-  4000 -10.0 -> -12.0 (cut 2.0, limit; Dec26 -3.1 to ~-1.1, v4 ~+3.1 edge)
-  10000 +7.2 -> +5.2  (cut 2.0; Dec26 -3.2 to ~-1.2, old +0.3, v4 +2.5)
+V4 candidate (actionable, current DS18 chain): keep input PEQ 160 +9 Q3.0,
+output PEQs and rear gain unchanged; adjust only out-of-tolerance bands:
+  100  -4.3 -> -9.2   (cut 4.9; full correction)
+  250  -7.8 -> -12.0  (cut 4.2, -12 limit; ~1 dB residual remains)
+  4000 -10.0 -> -12.0 (cut 2.0, -12 limit; ~1 dB residual remains)
+  10000 +7.2 -> +4.0  (cut 3.2; full correction)
   6300 +8.5 -> +9.5   (optional +1 to offset spill from 4k/10k cuts)
-Leave 25-63, 160, 400, 630, 1600, 2500, 16000 unchanged. Note 250/4000 hit
-the -12 graphic limit; remaining ~1 dB residual is acceptable. Watch HF noise
-and headroom (only ~0.5 dB output headroom at volume 20 on the 1 kHz test;
-raise input PEQ/treble headroom check with bass-heavy music); keep vol <=20.
+Leave 25-63, 160, 400, 630, 1600, 2500, 16000 unchanged. Because noise floor
+still improves with less HF boost, the 10k reduction is also favorable; watch
+headroom (only ~0.5 dB DSP output headroom at vol 20 on 1 kHz test) and keep
+vol <=20. Re-measure 2-3 moving-mic captures after applying; if 100/250 move
+back due room variance, trim them slightly.
 
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)

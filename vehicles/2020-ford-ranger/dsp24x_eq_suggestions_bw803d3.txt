@@ -419,28 +419,27 @@ roughly match the broad graphic filters, but absolute responses look like a
 different measurement condition/position from the Dec 23-24 moving-mic data.
 
 PROTOCOL CONFIRMED (user): all 4 captures used the moving-mic method around
-the driver's head position. The B&W residuals are therefore same-protocol
-data and V4 below is actionable, with normal moving-mic session variance.
+the driver's head position. The Dec 26 B&W residuals are valid for the current
+chain.
 
-Interpretation of the Harman mismatch: the Harman slot was tuned Aug 19
-2026 and measured near target then; B&W v1-v3 tuning already chased an ~8-10
-dB HF deficit present by Dec 23, and this Dec 26 Harman capture shows a
-similar/larger current HF deficit (Harman cuts 6.3-16 kHz, B&W WIP boosts
-+8.5/+7.2 and measures near target). This indicates a real chain/acoustic
-change since Aug (or a differing stored Harman output-PEQ/setting), not a
-measurement-protocol problem. Do not use the current Harman slot as a B&W
-baseline; a Harman companion would need its own retune.
+LOC HARDWARE CHANGED (user): Dec 26 is the first session with the DS18
+MTLOC4 in the chain. Earlier captures (Aug 19 Harman and Dec 23 B&W; Dec 24
+v4 unless swapped earlier) used a cheaper LOC (Amazon ASIN B0GX9RGTF1) that
+may have rolled off bass and/or treble. Cross-LOC session comparisons are
+therefore invalid: the Harman mismatch vs Aug and B&W shifts at 100/250 and
+treble can be LOC/input-load/chain related. Do not use the Aug Harman slot
+as a B&W baseline; a Harman companion needs its own retune with the DS18
+chain. Verify DS18 MTLOC4 settings (input impedance 20/60/20k ohm, 2ch/4ch
+input select, level matching, ground isolation, clip LED).
 
-Session variance across B&W captures at volume 17 (Dec 23 v2 vs Dec 26) is
-~3-4 dB at 100/250 and ~2-3 dB at 4k/10k. Use conservative partial cuts that
-keep all sessions inside tolerance.
-
-V4 candidate (same input PEQ 160 +9 Q3.0, output PEQs/gains unchanged):
-  100  -4.3 -> -7.3   (cut 3.0)
+V4 candidate sized from the Dec 26 current-chain B&W residuals only (input
+PEQ 160 +9 Q3.0, output PEQs and rear gain unchanged):
+  100  -4.3 -> -9.2   (cut 4.9; full correction)
   250  -7.8 -> -12.0  (cut 4.2, -12 limit; ~1 dB residual remains)
   4000 -10.0 -> -12.0 (cut 2.0, -12 limit; ~1 dB residual remains)
-  10000 +7.2 -> +5.2  (cut 2.0)
+  10000 +7.2 -> +4.0  (cut 3.2; full correction, also lowers HF noise)
   6300 +8.5 -> +9.5   (optional +1 dB offset for spill from 4k/10k cuts)
 Leave 25-63, 160, 400, 630, 1600, 2500, 16000 unchanged. Watch HF noise and
 headroom (only ~0.5 dB DSP output headroom at volume 20 on the 1 kHz test);
-keep volume <=20 and check with bass-heavy music.
+keep volume <=20 and re-measure 2-3 moving-mic captures after applying. Trim
+100/250 slightly if room variance moves them back.
