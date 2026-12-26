@@ -406,24 +406,23 @@ PROTOCOL CONFIRMED (user, Dec 26): all 4 captures used the moving-mic method
 around the driver's head position. So the Dec 26 B&W residuals are valid for
 the current chain.
 
-LOC HARDWARE CHANGED (user, Dec 26): the Dec 26 session is the first with the
-DS18 MTLOC4 in the chain. Earlier captures (Aug 19 Harman and Dec 23 B&W
-sessions; Dec 24 v4 likely also unless swapped earlier) used a cheaper LOC
-(Amazon ASIN B0GX9RGTF1) that may have rolled off bass and/or treble. This is
-a major confounder: cross-session comparisons crossing the LOC swap are not
-valid, and the large Harman mismatch vs Aug (plus B&W session differences at
-100/250 and treble) can be chain/LOC/input-load related rather than an
-acoustic change. Do not use the Aug Harman slot as a B&W baseline; a Harman
-companion would need retuning with the current DS18 chain. Verify DS18
-MTLOC4 settings (input impedance 20/60/20k, 2ch/4ch input, level, isolation,
-clip LED).
+LOC NOTE (corrected by user, Dec 26): the DS18 MTLOC4 has not changed since
+installed and was used for ALL December 2026 measurements (Dec 23, Dec 24,
+Dec 26 captures). Earlier captures (e.g. Aug 19 Harman hybrid) used a cheaper
+4-channel LOC (Amazon ASIN B0GX9RGTF1) that may have rolled off bass/treble.
+So Dec 23/24/26 are same-LOC and cross-session B&W differences are session/
+mic/EQ-overlap, not LOC. Only Aug comparisons cross a LOC change (plus Dec 24
+gain-staging changes), so the Aug Harman slot cannot be used as current-chain
+baseline; a Harman companion would need retuning with the DS18 chain. Keep
+DS18 settings fixed (input impedance 20/60/20k, 2ch/4ch input, level,
+isolation, clip LED).
 
 Because old captures used a different LOC, size the V4 cut from the Dec 26
 current-chain B&W residuals only (not the old sessions):
 - Dec 26 B&W out of tolerance: 100 -4.9, 250 -5.3, 4000 -3.1, 10000 -3.2.
 - 25-63 inside +/-5, 160 -0.5, 2500 +2.6, 6300 +1.2, 16000 +0.6.
 
-V4 candidate (actionable, current DS18 chain): keep input PEQ 160 +9 Q3.0,
+V4 candidate (applied and measured Dec 26 1:28 PM): keep input PEQ 160 +9 Q3.0,
 output PEQs and rear gain unchanged; adjust only out-of-tolerance bands:
   100  -4.3 -> -9.2   (cut 4.9; full correction)
   250  -7.8 -> -12.0  (cut 4.2, -12 limit; ~1 dB residual remains)
@@ -435,6 +434,47 @@ still improves with less HF boost, the 10k reduction is also favorable; watch
 headroom (only ~0.5 dB DSP output headroom at vol 20 on 1 kHz test) and keep
 vol <=20. Re-measure 2-3 moving-mic captures after applying; if 100/250 move
 back due room variance, trim them slightly.
+
+## Verification: B&W V4 measured (Dec 26 2026, 3 moving-mic captures)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-803d3v4.mdat`
+(3 captures 1:28:18, 1:29:03, 1:29:36 PM; repeatability excellent, max pair
+difference 1.19 dB at the 15 bands; 1 kHz ~63.5-64.1 dB SPL). Extracted to
+`/tmp/opencode/measurements_803d3v4.pkl`. Measured with DS18 MTLOC4 (same as
+all December captures). Notes file still showed V3 values; V4 was inferred
+as applied: 100 -9.2, 250 -12.0, 4000 -12.0, 10000 +4.0, 6300 +9.5 (optional
++1 included), input PEQ 160 +9 Q3.0 unchanged.
+
+V4 mean residual vs B&W target (anchored 1 kHz; + = measured below target /
+needs boost, - = measured hot):
+25 +3.7, 40 +4.4, 63 +8.2, 100 +1.2, 160 +4.8, 250 +0.7, 400 +2.8,
+630 +3.3, 1000 0.0, 1600 +2.1, 2500 +3.4, 4000 -0.2, 6300 +3.6,
+10000 +0.4, 16000 +2.2.
+
+- V4 fixes worked: 100 -4.9 -> +1.2; 250 -5.3 -> +0.7; 4000 -3.1 -> -0.2;
+  10000 -3.2 -> +0.4 (all inside tolerance now).
+- BUT cutting 100/250 by 4-5 dB pulled down their neighbors via the very
+  broad graphic filters (same spill seen in Dec 23 v1->v2): 63 +4.0 -> +8.2
+  (out of bass +/-5), 160 -0.5 -> +4.8 (out), 400 -1.0 -> +2.8, 630 +0.1 ->
+  +3.3 (just out). 6300 +1.2 -> +3.6 despite +1 boost because 4k/10k cuts
+  spilled into it; 2500 +2.6 -> +3.4; 16000 +0.6 -> +2.2.
+- Current out of tolerance: 63 +8.2, 160 +4.8, 630 +3.3, 2500 +3.4,
+  6300 +3.6.
+
+V5 candidate (designed using broad-overlap model fitted to Dec23 v1->v2 and
+Dec26 v3->v4 data; filters behave ~Q0.7-0.8 wide, so re-measure):
+- Input PEQ 160: +9.0 -> +12.0 dB (max) Q3.0: +3 dB narrow at 160, minimal
+  neighbor spill.
+- Graphic 63: -2.3 -> +2.7 (+5.0). This lifts 63 into tolerance and spills
+  ~+3 dB into 160, helping 160; also lifts 40/100/25.
+- Graphic 2500: +0.8 -> +1.8 (+1.0).
+- Graphic 6300: +9.5 -> +11.0 (+1.5; leave 1 dB below +12 for noise/headroom).
+- Leave 100 -9.2, 250 -12.0, 4000 -12.0, 10000 +4.0, 400 -2.4, 630 -1.1,
+  1600 +3.3, 16000 +1.8, bass 25/40 unchanged.
+Predicted residuals (model): all inside +/-3 mids/highs and +/-5 bass; 630
+remains ~+3.2 (do not chase 0.2 dB with a band next to the 1 kHz anchor),
+2500 ~+2.2, 6300 ~+2.2, 160 within ~+1.3, 63 ~+3.2, 100 ~-1.4. Watch DSP
+headroom with +12 input PEQ 160 and +5 graphic 63 boost (check saturation/
+limiter with bass-heavy music, vol <=20); slightly more 6300 hiss possible.
 
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)

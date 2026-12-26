@@ -38,16 +38,18 @@ In order of signal
     - Soundstream Bass processor (1 amp fuse)
     - PRV DSP (1 amp fuse)
 
-# LOC history / confound (Dec 26 2026)
-- The Dec 26 2026 Harman-vs-B&W RTA session is the first measurement with the
-  DS18 MTLOC4 in the chain. Earlier captures (Aug 19 Harman hybrid and Dec 23
-  B&W sessions) used a cheaper 4-channel LOC (Amazon ASIN B0GX9RGTF1), which
-  may have rolled off bass and/or treble.
-- Consequence: cross-session/cross-LOC frequency-response comparisons are not
-  reliable. The Dec 26 B&W residuals are the valid current-chain baseline.
-- Check DS18 MTLOC4 settings: input impedance/load selector (20 / 60 / 20k ohm),
-  input select (2ch/4ch), level matching controls, auto turn-on mode, and
-  ground isolation (200 ohm / isolated / grounded), plus clip LED behavior.
+# LOC history (corrected Dec 26 2026)
+- DS18 MTLOC4 has been installed and unchanged through all December 2026
+  measurements (Dec 23, Dec 24, Dec 26 captures). All of this month's captures
+  use the same DS18 MTLOC4.
+- Earlier captures (e.g. Aug 19 2026 Harman hybrid) used a cheaper 4-channel
+  LOC (Amazon ASIN B0GX9RGTF1), which may have rolled off bass and/or treble.
+  Thus only comparisons to the Aug-era data cross a LOC change; Dec 23/24/26
+  are same-LOC (though gain staging changed Dec 24 and EQ changed).
+- Check DS18 MTLOC4 settings remain fixed: input impedance/load selector
+  (20 / 60 / 20k ohm), input select (2ch/4ch), level matching controls, auto
+  turn-on mode, and ground isolation (200 ohm / isolated / grounded), plus
+  clip LED behavior.
 - DS18 MTLOC4 specs: 10 Hz-20 kHz, <0.01% THD, ~4:1 conversion ratio, up to
   11 V preamp output, selectable input impedance, no bass boost.
 
@@ -91,3 +93,7 @@ Source: headunit volume at 17
   amp clipping LEDs off). Expected ~6 dB improvement in the DSP noise floor
   relative to music, but still not enough for +8.5/+7.2 dB treble boosts.
 
+# B&W V4 measurement note (Dec 26 2026)
+- V4 applied and measured at 1:28-1:29 PM (3 moving-mic captures, vol 17).
+- All December 23/24/26 captures are same DS18 MTLOC4 chain. Only Aug 19
+  baseline predates the DS18 swap.
