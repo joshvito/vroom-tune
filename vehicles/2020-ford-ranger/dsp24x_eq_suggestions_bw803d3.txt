@@ -539,3 +539,72 @@ is the clean path. If 4000 is still hot on remeasure, also trim 2500 +1.8 ->
 watch DSP headroom/limiter with input PEQ +12 and 63 boost (vol <=20) and
 confirm noise does not rise with the 100 cut / 6300 reduction (latter should
 slightly lower HF hiss).
+
+## Verification: B&W V6 measured (Dec 26 2026, 4 captures / 3 unique)
+Source: `data/REW-data/2020-ford-ranger-rta-measurements-803d3v6.mdat`
+(4:35:44-4:37:12 PM). Captures #2 and #3 are byte-identical duplicates;
+3 unique captures remain, with max pair difference 1.86 dB at 630 Hz.
+Extracted to `/tmp/opencode/measurements_803d3v6.pkl`. V6 was applied as
+specified: graphic 100 -9.2 -> -11.5 (cut 2.3) and 6300 +11.0 -> +9.0
+(cut 2.0), with input PEQ 160 +12 Q3.0 and all other V5 settings unchanged.
+Absolute-response check supports this: vs V5, 100 Hz dropped 2.4 dB and
+6300 Hz dropped 2.5 dB, matching the intended cuts; most other bands changed
+by ~1-2 dB or less except a large narrow 1 kHz-region feature.
+
+### Important measurement artifact at 1 kHz (V6)
+V6 captures show a consistent narrow ~+6 dB peak near 1.09-1.11 kHz. In V5
+the 1 kHz region had instead a dip near 1.05 kHz and a peak near 1.25 kHz.
+The exact 1 kHz band average is +3.2 dB above the smooth interpolation of
+the 800 Hz and 1250 Hz shoulders (V4 bias +1.0 dB, V5 bias -1.0 dB), so the
+exact-1 kHz anchor is biased high for V6 and shifts ALL other residuals
+positive by ~3 dB. This is a spatial/moving-mic comb or head/seat reflection
+artifact, not an EQ change (V6 only touched 100 and 6300 Hz).
+
+Raw V6 mean residual anchored at exact 1 kHz (band-averaged, + = below target,
+- = measured hot):
+  band  residual   |  band  residual
+   25    +1.8      |  1600    +3.1
+   40    +0.4      |  2500    +3.6
+   63    +4.1      |  4000    +2.2
+  100    +2.2      |  6300    +5.5
+  160    +2.2      | 10000    +2.2
+  250    +3.0      | 16000    +3.6
+  400    +5.3      |
+  630    +3.9      |
+ 1000     0.0      |
+At face value this shows 7 bands out of tolerance, but it is dominated by the
+1 kHz anchor peak. Do NOT apply broad cuts/boosts to chase this capture.
+
+Robust residual using a smooth 1 kHz anchor interpolated between the 800 and
+1250 Hz shoulders (removes the narrow 1 kHz-region comb bias; all bands
+except the artifact at 1 k are within tolerance):
+  band  residual   |  band  residual
+   25    -1.4      |  1600    -0.0
+   40    -2.7      |  2500    +0.5
+   63    +0.9      |  4000    -1.0
+  100    -1.0      |  6300    +2.3
+  160    -0.9      | 10000    -1.0
+  250    -0.1      | 16000    +0.4
+  400    +2.1      |
+  630    +0.8      |
+
+(Robust residuals recomputed relative to the smooth anchor; the 1 kHz band
+itself is the artifact peak and excluded from the tolerance list.)
+
+Conclusion: V6 fixed the V5 outliers (100 -4.3 -> about -1.0 robust;
+4000 -3.5 -> -1.0 robust) and all 14 non-artifact bands are inside tolerance.
+6300 is the closest to the edge at +2.3 dB (inside +/-3). Do not add more EQ
+until a clean re-measurement confirms it. Optional only after confirmation:
+nudge 6300 +9.0 -> +9.5 (+0.5 dB) if repeated captures still show ~+2.3 or
+higher; otherwise leave V6 as final.
+
+### Measurement protocol recommendation
+- Take 3-5 independent moving-mic captures and average them, varying the
+  microphone path across a larger volume around the driver's head (front/back,
+  left/right, up/down); avoid repeating the same narrow trajectory.
+- Watch for narrow ~1 kHz comb peaks/dips; compare exact-1 kHz normalized
+  residuals against a smooth 800-1250 Hz shoulder anchor and treat only
+  broad, repeatable deviations as EQ targets.
+- Consider 1/3-octave RTA smoothing / band averaging for tuning decisions;
+  keep volume 17, same pink noise, same mic orientation and seat/headrest
+  position so sessions remain comparable.

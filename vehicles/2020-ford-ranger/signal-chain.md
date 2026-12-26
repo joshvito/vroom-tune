@@ -106,3 +106,16 @@ Source: headunit volume at 17
 - V6 candidate: cut graphic 100 -9.2 -> -11.5 and graphic 6300 +11.0 -> +9.0;
   predicts all bands inside tolerance. Keep volume <=20 and verify DSP
   headroom/noise after applying.
+
+# B&W V6 measurement note (Dec 26 2026)
+- V6 measured 4:35:44-4:37:12 PM (4 captures, 3 unique; #2/#3 duplicates;
+  repeatability max 1.86 dB at 630 Hz). Applied cuts 100 (-2.3 dB) and 6300
+  (-2.0 dB); absolute-response check agrees (100 -2.4, 6300 -2.5 dB vs V5).
+- A narrow ~1.09-1.11 kHz +6 dB peak dominates the 1 kHz anchor in V6
+  (+3.2 dB above smooth 800-1250 Hz shoulders). Raw exact-1 kHz residuals
+  therefore look ~3 dB globally positive and show 7 bands out of tolerance.
+  Robust residual using the smooth shoulder anchor puts all 14 non-artifact
+  bands inside tolerance (100 ~-1.0, 4000 ~-1.0, 6300 +2.3 edge).
+- Do not add broad EQ for this capture. Re-measure 3-5 independent moving-mic
+  captures over a larger head-volume path with 1/3-octave/band averaging;
+  treat narrow 1 kHz comb features as measurement artifacts.
