@@ -656,6 +656,106 @@ below target/needs boost, - = measured hot):
   retune from today's Dec 26 Harman capture after confirming the loaded slot,
   input PEQ off, output gains -8/-8 and source/mic conditions.
 
+## Harman v4 current-chain update (Dec 26 2026)
+Applied to the main deliverable `dsp24x_eq_suggestions.txt` (CURRENT
+RECOMMENDATION section at top). Designed from today's Harman v3 captures #0/#1
+in `data/REW-data/2020-ford-ranger-rta-measurements-harmon-vs-803d3.mdat`
+(12:04:21/12:05:34 PM, moving-mic around driver's head, head-unit volume 17),
+with the Harman settings in `../../20261226-notes.md`. Captures #2/#3 in that
+file are B&W v3, not Harman; B&W V6 remains the latest B&W tune.
+
+Today's Harman v3 baseline residual vs Harman target (anchored 1 kHz,
++ = below target/needs boost, - = hot). Methods: point interp (`i`), 1/6-oct
+power band average (`b`), smooth 800/1250 Hz shoulder anchor (`s`):
+  band |  i     b     s
+   25  | -4.8  -6.2  -7.7
+   40  | -4.2  -6.5  -8.0
+   63  | -2.6  -4.2  -5.7
+  100  | -8.7  -9.3 -10.7
+  160  | +6.3  +3.2  +1.7
+  250  | -4.1  -3.5  -5.0
+  400  | +1.2  +1.4  -0.1
+  630  | +0.6  -0.2  -1.7
+ 1000  |  0.0   0.0   0.0
+ 1600  | +1.0  +0.1  -1.4
+ 2500  | +4.4  +4.5  +3.0
+ 4000  | +1.5  +2.3  +0.8
+ 6300  | +12.9 +12.2 +10.8
+ 10000 | +10.2 +9.1  +7.6
+ 16000 | +6.3  +4.9  +3.5
+Pair repeatability is good on 1/6-oct bands (max 1.17 dB at 1 kHz), but the
+exact-1 kHz interpolated value differs 2.35 dB (#1 65.7 vs #0 63.3 dB) because
+of the ~1 kHz response peak; treat ~1–2 dB anchor/session uncertainty as
+normal. The smooth shoulder anchor sits ~1.5 dB below the 1/6-oct 1 kHz band
+average, so candidate design used i/b/center and checked smooth separately.
+
+V4 candidate (all settings in dB):
+  Graphic: 25 +4.6, 40 +1.2, 63 +1.3, 100 -4.1, 160 -8.2, 250 -5.1,
+           400 -0.1, 630 -3.8, 1000 0, 1600 +2.1, 2500 +6.3, 4000 -11.4,
+           6300 +9.0, 10000 +0.1, 16000 -1.3.
+  Input PEQ: 160 Hz, +12.0 dB, Q 3.0 (was OFF).
+  Output PEQs (target-independent, unchanged): front 5600 Hz -5.0 dB Q2.0,
+  rear 160 Hz -6.0 dB Q1.5. Channel gains unchanged 0/0/-8/-8 dB; master 100%;
+  rear HPF 276 Hz LR24 unchanged.
+  Changes from v3: 25 -2.1, 40 +0.1, 63 +0.3, 100 -7.0, 160 -2.7, 250 -1.1,
+  400 +2.9, 630 -1.3, 1600 +0.1, 2500 +4.5, 4000 -9.4, 6300 +13.0,
+  10000 +4.1, 16000 +1.7.
+
+Why this shape:
+- Harman v3 was hot at 100 Hz (-9 dB) and 250 (-4), low at 160 (+3 to +6),
+  and very low at 6300/10000/16000 (+12/+9/+5). The shared graphic bands are
+  broad (validated effective Q ~0.66–0.7); cutting 100/250 spills heavily into
+  160, so the narrow shared input PEQ at 160 +12 is needed while the broad
+  160 graphic is cut to -8.2. That keeps 160 on target without another broad
+  boost spilling everywhere. 4000 is cut broadly (-11.4) to offset spill from
+  the 2500/6300/10000 boosts; 2500 is raised to +6.3 because that 4000 cut
+  overlaps 2500; 6300 +9 and 10000 +0.1 raise the HF back to the Harman shelf.
+- Multiple solutions fit the bands because the broad filters are
+  ill-conditioned; this one was selected to fit i/b/center/smooth scenarios
+  across Q 0.55–0.85 while keeping changes moderate and inside +/-12 dB.
+  All graphic values are within limits (closest 4000 -11.4); input PEQ is at
+  the +12 dB limit (Q3.0 within 0.4–10).
+
+Predicted residual vs Harman target at Q 0.7 (result = baseline - model
+prediction; + = still below target, - = hot):
+  band | interp | bandavg | smooth | center
+   25  |  -1.2  |  -2.6   |  -4.1  |  -1.9
+   40  |  +0.0  |  -2.3   |  -3.8  |  -1.1
+   63  |  +3.7  |  +2.1   |  +0.6  |  +2.9
+  100  |  -0.4  |  -1.0   |  -2.4  |  -0.7
+  160  |  +2.4  |  -0.7   |  -2.2  |  +0.9
+  250  |  -1.3  |  -0.7   |  -2.2  |  -1.0
+  400  |  +1.9  |  +2.1   |  +0.6  |  +2.0
+  630  |  +1.1  |  +0.3   |  -1.2  |  +0.7
+ 1000  |   0.0  |   0.0   |   0.0  |   0.0
+ 1600  |  -0.3  |  -1.2   |  -2.7  |  -0.7
+ 2500  |  +2.7  |  +2.8   |  +1.3  |  +2.8
+ 4000  |  -1.2  |  -0.4   |  -1.9  |  -0.8
+ 6300  |  +2.8  |  +2.1   |  +0.7  |  +2.5
+10000  |  +0.2  |  -0.9   |  -2.4  |  -0.3
+16000  |  +2.3  |  +0.9   |  -0.5  |  +1.6
+All 14 non-1k bands are inside tolerance (+/-3 mids/highs, +/-5 bass) for
+interp/bandavg/center across Q 0.6–0.85, and for smooth at Q >= 0.66 (tightest
+smooth 25/40 about -4 dB, still inside +/-5). At Q 0.55 smooth 4000 is -3.8
+(outside model's validated Q range). Dense (between-band) predictions still
+show a narrow ~+6 dB dip residual near 500 Hz that cannot be fixed with these
+broad 15 graphic bands without breaking 400/630; leave it as measurement/
+location fine structure. Bass 25–63 Hz remains the least repeatable region.
+
+Headroom/noise: keep head-unit volume <=20; Dec 24 test had only ~0.5 dB DSP
+output margin at volume 20 on a 1 kHz sine. Input PEQ is at +12 dB and
+2500/6300 are boosted, while 25/40/100 are cut. Consider limiter ~-6 dB,
+check DSP/amp clipping on bass-heavy music, and expect possible mild HF hiss
+increase with restored 6.3–16 kHz level. Gains unchanged (0/0/-8/-8) so
+front/rear balance stays as measured; if more margin is needed, trim all gains
+or master equally and re-level at volume 17.
+
+Next verification: apply v4, confirm loaded slot, output PEQs, input PEQ
+160 +12 Q3.0, gains 0/0/-8/-8, rear HPF 276 Hz, then take 2–3 independent
+moving-mic captures at volume 17 with pink noise, engine/HVAC off. Average
+captures; use 1/6-oct band averages or 1/3-oct smoothing and compare exact-1k
+vs 800/1250 shoulder anchor. Re-measure before chasing small residuals.
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl
@@ -666,7 +766,8 @@ below target/needs boost, - = measured hot):
   - `BowersWilkins_803D3_REW.txt` - B&W 803 D3 Estimated In-Room Response,
     normalized 0 dB @ 1 kHz (digitized from Spinorama, CC BY-NC-SA 4.0)
 - `analysis/` - measurements.pkl, per-measurement CSV/JSON, octave bands, plot.svg (gitignored)
-- `dsp24x_eq_suggestions.txt` - FINAL DELIVERABLE (all 4 options + per-speaker PEQ)
+- `dsp24x_eq_suggestions.txt` - FINAL DELIVERABLE (current-chain Harman v4
+  recommendation at top; original Aug all-4-options + per-speaker PEQ below)
 - `dsp24x_eq_suggestions_flat.txt` - flat-target hybrid companion
 - `dsp24x_eq_suggestions_bw803d3.txt` - B&W 803 D3-target hybrid companion
 - `../../docs/DSP2.4X-Manual-2021.pdf` / `../../docs/dsp24x.txt` - PRV 2.4X manual (EQ capabilities)

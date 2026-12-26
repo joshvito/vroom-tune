@@ -119,3 +119,17 @@ Source: headunit volume at 17
 - Do not add broad EQ for this capture. Re-measure 3-5 independent moving-mic
   captures over a larger head-volume path with 1/3-octave/band averaging;
   treat narrow 1 kHz comb features as measurement artifacts.
+
+# Harman v4 update note (Dec 26 2026)
+- Current-chain Harman v4 (main deliverable `dsp24x_eq_suggestions.txt`) is
+  based on today's Harman v3 captures #0/#1 (moving-mic, volume 17, same DS18
+  MTLOC4 chain). Input PEQ 160 Hz +12.0 Q3.0 (at limit), graphic 100 -4.1,
+  160 -8.2, 250 -5.1, 2500 +6.3, 4000 -11.4, 6300 +9.0, 10k +0.1, 16k -1.3,
+  with 25 +4.6, 40 +1.2, 63 +1.3, 400 -0.1, 630 -3.8, 1600 +2.1 (1k 0);
+  output PEQs unchanged (front 5600 -5 Q2.0, rear 160 -6 Q1.5), gains
+  unchanged 0/0/-8/-8 dB.
+- Headroom watch: keep volume <=20 (only ~0.5 dB DSP output margin at volume
+  20 on the Dec 24 1 kHz test). Shared input PEQ +12 plus HF boosts may
+  increase noise/clipping risk; consider limiter ~-6 dB and verify with
+  bass-heavy music. Re-measure 2-3 moving-mic captures at volume 17 after
+  applying and average them before further trimming.

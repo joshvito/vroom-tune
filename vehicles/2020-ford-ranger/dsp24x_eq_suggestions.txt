@@ -1,5 +1,100 @@
 # PRV DSP 2.4X EQ suggestions — match in-car Harman target
 
+## CURRENT RECOMMENDATION — current DS18-MTLOC4 chain, Harman v4 (Dec 26 2026)
+This supersedes tables 1–4 below for the current signal chain (DS18 MTLOC4
+front full-range feed, BX-LOC4 bass restoration sub-only, Soundstream
+PN4.3500DX amp, Dec 24 gain staging). Derived from today's Harman v3 captures
+#0/#1 in `data/REW-data/2020-ford-ranger-rta-measurements-harmon-vs-803d3.mdat`
+(12:04/12:05 PM, moving-mic at driver's head, head-unit volume 17) and the
+Harman v3 settings in `../../20261226-notes.md` (input PEQ off; graphic 25
++6.7, 40 +1.1, 63 +1.0, 100 +2.9, 160 -5.5, 250 -4.0, 400 -3.0, 630 -2.5,
+1k 0, 1.6k +2.0, 2.5k +1.8, 4k -2.0, 6.3k -4.0, 10k -4.0, 16k -3.0).
+Captures #2/#3 in that file measure B&W v3 and were not used for this
+Harman update.
+
+  band (Hz)   v3 (measured)   v4 (apply)   change
+  --------    -------------   ----------   ------
+    25          +6.7            +4.6       -2.1
+    40          +1.1            +1.2       +0.1
+    63          +1.0            +1.3       +0.3
+   100          +2.9            -4.1       -7.0
+   160          -5.5            -8.2       -2.7
+   250          -4.0            -5.1       -1.1
+   400          -3.0            -0.1       +2.9
+   630          -2.5            -3.8       -1.3
+  1000           0.0             0.0        0.0
+  1600          +2.0            +2.1       +0.1
+  2500          +1.8            +6.3       +4.5
+  4000          -2.0           -11.4       -9.4
+  6300          -4.0            +9.0      +13.0
+ 10000          -4.0            +0.1       +4.1
+ 16000          -3.0            -1.3       +1.7
+
+  SHARED INPUT PEQ:  160 Hz, +12.0 dB, Q 3.0  (was OFF)
+  OUTPUT PEQs (target-independent, unchanged):
+    channels 1/2 FRONT (FL/FR): 5600 Hz, -5.0 dB, Q 2.0
+    channels 3/4 REAR  (RR/RL): 160 Hz,  -6.0 dB, Q 1.5
+  Channel gains (unchanged): channels 1/2/3/4 = 0 / 0 / -8 / -8 dB
+  Master 100%; rear HPF 276 Hz LR24 unchanged.
+
+All graphic values are inside +/-12 dB (closest: 4000 Hz at -11.4 dB);
+the input PEQ is at its +12 dB limit, Q 3.0 is well inside Q 0.4–10. The
+input PEQ supplies a narrow 160 Hz lift while the broad shared graphic filters
+shape 100/160/250 without leaving 160 Hz short. The large high-frequency
+changes correct today's measured shortfall: Harman-v3 residuals relative to
+target (anchored 1 kHz, + = below target/needs boost) averaged -8.7 at 100 Hz,
+-4.1 at 250 Hz, +4.4 at 2500 Hz, +12.9 at 6300 Hz, +10.2 at 10 kHz, +6.3 at
+16 kHz. Because the DSP graphic filters are very broad (effective Q ~0.65–0.7),
+neighboring bands overlap strongly; e.g. 4000 is cut broadly to offset spill
+from the 2500/6300/10000 boosts. 2500 was raised because that same 4000 cut
+overlaps 2500.
+
+Predicted residuals after applying v4 (band-center broad-overlap model, Q 0.7;
++ = still below target, - = measured hot):
+  band | interp | bandavg | smooth | center
+  -----+--------+---------+--------+-------
+    25 |  -1.2  |  -2.6   |  -4.1  |  -1.9
+    40 |  +0.0  |  -2.3   |  -3.8  |  -1.1
+    63 |  +3.7  |  +2.1   |  +0.6  |  +2.9   (bass tolerance +/-5)
+   100 |  -0.4  |  -1.0   |  -2.4  |  -0.7
+   160 |  +2.4  |  -0.7   |  -2.2  |  +0.9
+   250 |  -1.3  |  -0.7   |  -2.2  |  -1.0
+   400 |  +1.9  |  +2.1   |  +0.6  |  +2.0
+   630 |  +1.1  |  +0.3   |  -1.2  |  +0.7
+  1000 |   0.0  |   0.0   |   0.0  |   0.0
+  1600 |  -0.3  |  -1.2   |  -2.7  |  -0.7
+  2500 |  +2.7  |  +2.8   |  +1.3  |  +2.8
+  4000 |  -1.2  |  -0.4   |  -1.9  |  -0.8
+  6300 |  +2.8  |  +2.1   |  +0.7  |  +2.5
+ 10000 |  +0.2  |  -0.9   |  -2.4  |  -0.3
+ 16000 |  +2.3  |  +0.9   |  -0.5  |  +1.6
+
+  ("interp" = mean point-interpolated bands anchored exact 1 kHz; "bandavg" =
+  1/6-oct power band averages anchored at the 1 kHz band; "smooth" = band
+  averages anchored between the 800/1250 Hz shoulders; "center" = average of
+  interp and bandavg.) All 14 non-1k bands are predicted inside tolerance
+  (+/-3 dB mids/highs, +/-5 dB 25–63 Hz) for standard anchors across the fitted
+  Q 0.6–0.85 range; with the smooth-shoulder anchor margins are tighter at
+  25/40 Hz (about -4 dB, still inside +/-5). Treat anchor/session uncertainty
+  of ~1–2 dB as normal.
+
+Before/after applying:
+  1. Confirm DSP slot loaded, shared input PEQ = 160 Hz +12.0 Q3.0, output PEQs
+     unchanged (front 5600 -5 Q2.0; rear 160 -6 Q1.5), gains 0/0/-8/-8, rear
+     HPF 276 Hz LR24.
+  2. Watch headroom/noise: input PEQ is at +12 dB and 6300/2500 are boosted,
+     while 25/40 and 100 are cut. Keep head-unit volume <=20 (DSP output max
+     5.6 Vpp; Dec 24 test had only ~0.5 dB margin at volume 20 on a 1 kHz
+     sine). Consider a limiter around -6 dB and verify no DSP/amp clipping on
+     bass-heavy music; HF hiss may increase with the restored 6.3–16 kHz level.
+  3. Take 2–3 independent moving-mic captures at volume 17, same pink noise,
+     engine/HVAC off, mic around the driver's head; average them. Use 1/6-oct
+     band averages or 1/3-oct smoothing, and check the 1 kHz anchor against
+     the 800/1250 Hz shoulders to reject narrow comb artifacts. Re-measure
+     before chasing small residuals; bass 25–63 Hz remains the least
+     repeatable region across sessions.
+
+## Historical Aug 16–19 2026 tuning (initial deliverable; superseded above)
 Source: 4 individual speakers (FL, RR, RL, FR) each measured at the DRIVER
 listening position using the moving-microphone (spatial averaging) method,
 Aug 16 2026, 48 kHz, 1/48-octave RTA (~115+ averages each). The driver-position
