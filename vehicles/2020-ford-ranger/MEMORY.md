@@ -601,6 +601,61 @@ higher; otherwise leave V6 as final.
   keep volume 17, same pink noise, same mic orientation and seat/headrest
   position so sessions remain comparable.
 
+## Comparison: last Harman measurement vs Dec 26 Harman capture (Dec 26 2026)
+Capture identification:
+- Today's Harman-profile captures matching the Harman block in
+  `20261226-notes.md` (input PEQ off; graphic 25 +6.7, 40 +1.1, 63 +1.0,
+  100 +2.9, 160 -5.5, 250 -4.0, 400 -3.0, 630 -2.5, 1k 0, 1.6k +2.0,
+  2.5k +1.8, 4k -2.0, 6.3k -4.0, 10k -4.0, 16k -3.0; output PEQs
+  5600 -5 Q2.0 front / 160 -6 Q1.5 rear; gains 0/0/-8/-8 dB):
+  `data/REW-data/2020-ford-ranger-rta-measurements-harmon-vs-803d3.mdat`
+  #0 (12:04:21 PM) and #1 (12:05:34 PM). They repeat well (1/6-oct band
+  spreads max 1.17 dB at 1 kHz; interp max 2.35 dB at 1 kHz).
+- #2/#3 in the same file (12:30:25/12:31:04 PM) measure the notated 803 D3
+  v3 settings, not Harman. `2020-ford-ranger-rta-measurements-803d3v4/v5/v6.mdat`
+  are later B&W iterations and are not the notated settings or Harman.
+- Last prior Harman measurement: `2020-ford-ranger-rta-measurements-hybrid4.mdat`
+  #6 ALL4 (Aug 19 2026 7:28:07 PM). Historical chain used the old cheap LOC
+  and pre-Dec-24 gain staging; its 40 Hz graphic was +3 (today +1.1; matches
+  the measured ~2 dB 40 Hz shift), other notes values within ~0.5 dB.
+  Hybrid3 ALL4 (Aug 19, 40 Hz +1) agrees with hybrid4 within ~1 dB at most
+  bands, so the Aug shape was repeatable on that chain.
+
+Residual vs the Harman target (interp bands anchored at 1 kHz; + = measured
+below target/needs boost, - = measured hot):
+  band | hybrid4 ALL4 | today Harman | shape change today-old (dB)
+   25  |    +1.8      |    -4.8      |  +6.6
+   40  |    -6.2      |    -4.2      |  -2.1
+   63  |    -2.5      |    -2.6      |  +0.1
+  100  |    +1.9      |    -8.7      | +10.6
+  160  |    +1.2      |    +6.3      |  -5.1
+  250  |    +0.8      |    -4.1      |  +4.9
+  400  |    +1.7      |    +1.2      |  +0.5
+  630  |    +3.8      |    +0.6      |  +3.2
+ 1000  |     0.0      |     0.0      |   0.0
+ 1600  |    +2.0      |    +1.0      |  +1.0
+ 2500  |    +2.6      |    +4.4      |  -1.8
+ 4000  |    -1.1      |    +1.5      |  -2.6
+ 6300  |    +0.8      |   +12.9      | -12.1
+ 10000 |    -1.7      |   +10.2      | -11.9
+ 16000 |    -2.1      |    +6.3      |  -8.4
+
+- Old (hybrid4) was essentially converged: only 40 Hz -6.2 hot (known
+  variance band) and 630 +3.8 slightly hot; everything else within ~+/-3.
+- Today's Harman capture is far off target: out of tolerance at 100 (-8.7),
+  160 (+6.3), 250 (-4.1), 2500 (+4.4), 6300 (+12.9), 10000 (+10.2),
+  16000 (+6.3); 25-63 Hz are inside +/-5.
+- Dominant shape changes vs Aug: 6300/10000/16000 are down 12.1/11.9/8.4 dB
+  relative to 1 kHz, 100 is up 10.6 dB, 160 down 5.1, 250 up 4.9, 25 up 6.6.
+  These dwarf the 40 Hz setting difference and gain/rear-balance changes.
+  Today's 12:04/12:05 Harman pair is repeatable, so this is not random noise;
+  it is a chain/session/profile difference between the Aug old-LOC Harman
+  baseline and today's DS18/current-gain-staging setup (or the loaded Harman
+  slot/source differs from what was expected). Old Aug Harman cannot be used
+  as current-chain baseline; if a Harman tune for the current chain is wanted,
+  retune from today's Dec 26 Harman capture after confirming the loaded slot,
+  input PEQ off, output gains -8/-8 and source/mic conditions.
+
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
 - `../../tools/extract.py` - pulls measurements out of an mdat into measurements.pkl
