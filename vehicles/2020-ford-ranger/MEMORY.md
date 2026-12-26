@@ -402,28 +402,38 @@ Harman mean residual vs Harman target (same sign convention):
   nonlinearity), but the absolute responses look like a different
   measurement condition/position from the Dec 23-24 moving-mic sessions.
 
-IMPORTANT CAVEAT / QUESTION: if the Dec 26 captures were a stationary-mic
-pink-noise RTA rather than the moving-mic spatial-average protocol used for
-v1-v3, they are NOT comparable to the earlier tuning data: fixed-position
-room modes and HF comb filtering explain both the Harman profile appearing
-10-15 dB low in treble and the 3-4 dB shifts at 100/250. Do not retune from
-this session until measurement protocol is confirmed. If they WERE moving-mic
-captures under the same protocol, something in the acoustic/measurement
-chain changed materially and should be checked (source/pink-noise path,
-head-unit tone/loudness, amp/crossover, DSP output gains/PEQs, mic
-position/orientation/calibration) before trusting the new residuals.
+PROTOCOL CONFIRMED (user, Dec 26): all 4 captures used the moving-mic method
+around the driver's head position. So the B&W residuals are same-protocol
+data and the tentative V4 below is actionable, with normal moving-mic session
+variance.
 
-TENTATIVE V4 candidate ONLY if this session is confirmed comparable (or a
-moving-mic repeat reproduces it). Keep input PEQ 160 +9 Q3.0, output PEQs
-and rear gains unchanged; adjust only bands out of tolerance:
-  100  -4.3 -> -8.3   (about -4 dB more cut; leave ~1 dB residual)
-  250  -7.8 -> -12.0  (clamped at -12; ~1 dB residual will remain)
-  4000 -10.0 -> -12.0 (clamped; ~1 dB residual will remain)
-  10000 +7.2 -> +4.2  (about -3 dB cut)
-  6300 +8.5 -> +9.5   (optional +1 dB to offset spill from the cuts at 4k/10k)
-Leave 25-63, 160, 400, 630, 1600, 2500, 16000 unchanged. Watch 6300/top-end
-noise and DSP headroom (still only ~0.5 dB output headroom at volume 20 on
-the 1 kHz test); keep volume <=20.
+Why the Harman profile looks so wrong now: current Harman settings were tuned
+Aug 19 2026 and measured near target then; the Dec 23 B&W v1-v3 tuning already
+chased a ~8-10 dB high-frequency deficit present by Dec 23, and the Dec 26
+Harman capture shows a similar (possibly larger) current HF deficit (Harman
+profile graphic cuts at 6.3-16 kHz; B&W WIP boosts +8.5/+7.2 dB and measures
+near target). This points to a real chain/acoustic change since Aug (or a
+stored Harman-profile setting/output-PEQ difference), not a Dec 26 protocol
+change. Do NOT use the current Harman slot as a baseline for B&W; if a Harman
+companion is wanted it needs its own retune. Check stored Harman output
+PEQ/gain and any physical/source change since Aug.
+
+Session variance across B&W sessions at same volume 17 (Dec 23 v2 vs Dec 26)
+is ~3-4 dB at 100/250 and ~2-3 dB at 4k/10k, so use conservative partial
+corrections that keep all three sessions inside tolerance.
+
+V4 candidate (actionable): keep input PEQ 160 +9 Q3.0, output PEQs and rear
+gain unchanged; adjust only bands out of tolerance, sizing cuts so Dec 23 /
+v4 / Dec 26 sessions all land within +/-3:
+  100  -4.3 -> -7.3   (cut 3.0; brings Dec26 -4.9 to ~-1.9, old -1.7 to +1.3)
+  250  -7.8 -> -12.0  (cut 4.2, limit; Dec26 -5.3 to ~-1.1, old/v4 inside)
+  4000 -10.0 -> -12.0 (cut 2.0, limit; Dec26 -3.1 to ~-1.1, v4 ~+3.1 edge)
+  10000 +7.2 -> +5.2  (cut 2.0; Dec26 -3.2 to ~-1.2, old +0.3, v4 +2.5)
+  6300 +8.5 -> +9.5   (optional +1 to offset spill from 4k/10k cuts)
+Leave 25-63, 160, 400, 630, 1600, 2500, 16000 unchanged. Note 250/4000 hit
+the -12 graphic limit; remaining ~1 dB residual is acceptable. Watch HF noise
+and headroom (only ~0.5 dB output headroom at volume 20 on the 1 kHz test;
+raise input PEQ/treble headroom check with bass-heavy music); keep vol <=20.
 
 ## Files
 - `../../tools/javastream.py` - REW mdat stream walker (shared)
